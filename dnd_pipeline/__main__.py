@@ -1,0 +1,16 @@
+from dnd_pipeline.src.pipeline import monster_pipeline
+
+if __name__ == "__main__":
+    # 1 ==== Specify which monsters you want (list taken from README)
+    target_monsters = ["Goblin", "Skeleton", "Barbed Devil", "Dretch", "Warhorse"]
+    # Leave empty to get a random list instead
+    target_monsters = []
+
+    # 2 ==== Specify which fields and subfields you want
+    fields_to_keep = {
+        "name": None,
+        "hit_points": None,
+        "armor_class": None,
+        "actions": ["name", "desc"]
+    }
+    monster_pipeline(target_monsters, fields_to_keep)
