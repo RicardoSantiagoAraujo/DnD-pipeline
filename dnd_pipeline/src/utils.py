@@ -1,6 +1,6 @@
 import requests
 from urllib.parse import urljoin
-import random 
+import random
 
 base_url = "https://api.open5e.com/monsters/"
 

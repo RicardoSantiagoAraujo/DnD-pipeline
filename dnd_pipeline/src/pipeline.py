@@ -2,13 +2,11 @@ from prefect import flow, task
 import os
 from typing import List
 import json
-from dnd_pipeline.src.utils import (
-    fetch_monster_by_index,
-    fetch_monster_random
-)
+from dnd_pipeline.src.utils import fetch_monster_by_index, fetch_monster_random
 from dnd_pipeline.src.schema import Monster
 
 output_folder = "./output"
+
 
 @task
 def get_random_monsters():
@@ -49,7 +47,7 @@ def drop_unecessary_fields(full_dict: dict, fields_to_keep: dict) -> dict:
         for field_k, field_v in fields_to_keep.items():
             # if the value is empty, copy the field into the simplified dict as is
             if field_v == None:
-                simplified_dict[monster_k][field_k] =  monster_v[field_k]
+                simplified_dict[monster_k][field_k] = monster_v[field_k]
             # otherwise, assume value is a list of subfields
             else:
                 # place an empty list in the simplified dictionary
@@ -57,12 +55,14 @@ def drop_unecessary_fields(full_dict: dict, fields_to_keep: dict) -> dict:
                 # iterate over subfields
                 for list_item in monster_v[field_k]:
                     # copy only desired ones into the simplified dict with a list comprehension
-                    simplified_dict[monster_k][field_k].append({item : list_item[item] for item in list_item if item in field_v})
+                    simplified_dict[monster_k][field_k].append(
+                        {item: list_item[item] for item in list_item if item in field_v}
+                    )
     return simplified_dict
 
 
 @task
-def save_to_json(dict_to_save, path=os.path.join(output_folder,"monsters.json")):
+def save_to_json(dict_to_save, path=os.path.join(output_folder, "monsters.json")):
     # make sure output folder exists
     os.makedirs(os.path.dirname(path), exist_ok=True)
     # save to output folder
@@ -72,7 +72,7 @@ def save_to_json(dict_to_save, path=os.path.join(output_folder,"monsters.json"))
 
 
 @flow(name="DND Monster Pipeline")
-def monster_pipeline(monster_list: List[str] = [], fields_to_keep : dict = {}):
+def monster_pipeline(monster_list: List[str] = [], fields_to_keep: dict = {}):
     """Main pipeline function to request qnd output desired data from DnD API
 
     Args:
@@ -82,7 +82,6 @@ def monster_pipeline(monster_list: List[str] = [], fields_to_keep : dict = {}):
         monsters = get_random_monsters()
     else:
         monsters = get_target_monsters(monster_list)
-
 
     # Keep only desired fields as per user instructions
     monsters = drop_unecessary_fields(monsters, fields_to_keep)

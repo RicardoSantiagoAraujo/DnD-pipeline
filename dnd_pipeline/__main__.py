@@ -12,7 +12,7 @@ if __name__ == "__main__":
         "name": None,
         "hit_points": None,
         "armor_class": None,
-        "actions": ["name", "desc"]
+        "actions": ["name", "desc"],
     }
     # Run prefect pipeline
     monster_pipeline(target_monsters, fields_to_keep)
