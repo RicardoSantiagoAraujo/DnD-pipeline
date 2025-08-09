@@ -93,4 +93,8 @@ def monster_pipeline(monster_list: List[str] = [], fields_to_keep : dict = {}):
         # print(monsters[m])
         Monster(**v)
 
+    # convert dictionary of dicts into a list of dicts for the sake of being identical to the provided example
+    monsters = list(monsters.values())
+
+    # save as json file
     save_to_json(monsters)
