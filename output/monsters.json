@@ -1,0 +1,117 @@
+{
+  "Ancient Black Dragon": {
+    "name": "Ancient Black Dragon",
+    "hit_points": 367,
+    "armor_class": 22,
+    "actions": [
+      {
+        "name": "Multiattack",
+        "desc": "The dragon can use its Frightful Presence. It then makes three attacks: one with its bite and two with its claws."
+      },
+      {
+        "name": "Bite",
+        "desc": "Melee Weapon Attack: +15 to hit, reach 15 ft., one target. Hit: 19 (2d10 + 8) piercing damage plus 9 (2d8) acid damage."
+      },
+      {
+        "name": "Claw",
+        "desc": "Melee Weapon Attack: +15 to hit, reach 10 ft., one target. Hit: 15 (2d6 + 8) slashing damage."
+      },
+      {
+        "name": "Tail",
+        "desc": "Melee Weapon Attack: +15 to hit, reach 20 ft., one target. Hit: 17 (2d8 + 8) bludgeoning damage."
+      },
+      {
+        "name": "Frightful Presence",
+        "desc": "Each creature of the dragon's choice that is within 120 feet of the dragon and aware of it must succeed on a DC 19 Wisdom saving throw or become frightened for 1 minute. A creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. If a creature's saving throw is successful or the effect ends for it, the creature is immune to the dragon's Frightful Presence for the next 24 hours."
+      },
+      {
+        "name": "Acid Breath (Recharge 5-6)",
+        "desc": "The dragon exhales acid in a 90-foot line that is 10 feet wide. Each creature in that line must make a DC 22 Dexterity saving throw, taking 67 (15d8) acid damage on a failed save, or half as much damage on a successful one."
+      }
+    ]
+  },
+  "High Priest": {
+    "name": "High Priest",
+    "hit_points": 82,
+    "armor_class": 18,
+    "actions": [
+      {
+        "name": "Mace",
+        "desc": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 5 (1d6 + 2) bludgeoning damage. On a hit  the priest can expend a spell slot to deal 7 (2d6) radiant damage  plus an extra 3 (1d6) radiant damage for each level of the spell slot expended above 1st."
+      },
+      {
+        "name": "Sacred Flame (Cantrip; V, S)",
+        "desc": "One creature the priest can see within 60 feet makes a DC 15 Dexterity saving throw  taking 13 (3d8) radiant damage on a failure. This spell ignores cover."
+      },
+      {
+        "name": "Hold Person (2nd-Level; V, S, M, Concentration)",
+        "desc": "One humanoid the priest can see within 60 feet makes a DC 15 Wisdom saving throw. On a failure  the target is paralyzed for 1 minute. The target repeats the saving throw at the end of each of its turns  ending the effect on a success."
+      },
+      {
+        "name": "Guardian of Faith (4th-Level; V)",
+        "desc": "A Large  indistinct spectral guardian appears in an unoccupied space within 30 feet and remains for 8 hours. Creatures of the priests choice that move to a space within 10 feet of the guardian for the first time on a turn make a DC 15 Dexterity saving throw  taking 20 radiant or necrotic damage (high priests choice) on a failed save or half damage on a success. The spell ends when the guardian has dealt 60 total damage."
+      },
+      {
+        "name": "Flame Strike (5th-Level; V, S, M)",
+        "desc": "A column of divine flame fills a 10-foot-radius  40-foot-high cylinder within 60 feet. Creatures in the area make a DC 15 Dexterity saving throw  taking 14 (4d6) fire damage and 14 (4d6) radiant damage on a failure or half damage on a success."
+      }
+    ]
+  },
+  "Faerie Dragon": {
+    "name": "Faerie Dragon",
+    "hit_points": 14,
+    "armor_class": 15,
+    "actions": [
+      {
+        "name": "Bite",
+        "desc": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 1 piercing damage."
+      },
+      {
+        "name": "Euphoria Breath (Recharge 5-6)",
+        "desc": "The dragon breathes an intoxicating gas at a creature within 5 feet. The target makes a DC 11 Wisdom saving throw. On a failure  the target is confused for 1 minute. The target repeats the saving throw at the end of each of its turns  ending the effect on a success."
+      },
+      {
+        "name": "Prismatic Light (3/Day)",
+        "desc": "The dragons scales pulse with light. Each creature within 15 feet that can see the dragon makes a DC 13 Wisdom saving throw. On a failure  the creature is magically blinded until the end of its next turn."
+      },
+      {
+        "name": "Beast Form (1/Day, 50+ Years Old Only)",
+        "desc": "The dragon targets one creature within 15 feet. The target makes a DC 13 Wisdom saving throw. On a failure  it is magically transformed into a harmless Tiny beast  such as a mouse or a songbird  for 1 minute. While in this form  its statistics are unchanged  except it can't speak or take actions  reactions  or"
+      }
+    ]
+  },
+  "Ice Mephit": {
+    "name": "Ice Mephit",
+    "hit_points": 27,
+    "armor_class": 12,
+    "actions": [
+      {
+        "name": "Claws",
+        "desc": "_Melee Weapon Attack:_ +4 to hit, reach 5 ft., one target. _Hit:_ 4 (1d4+2) slashing damage plus 3 (1d6) cold damage."
+      },
+      {
+        "name": "Ice Shard",
+        "desc": "_Ranged Weapon Attack:_ +4 to hit, range 20/60 ft., one target. _Hit:_ 4 (1d4+2) piercing damage plus 3 (1d6) cold damage."
+      },
+      {
+        "name": "Frost Breath (Recharge 6)",
+        "desc": "The mephit exhales freezing fog in a 15-foot cone. Each creature in that area must make a DC 11 CON save. On a failure, a creature takes 7 (2d6) cold damage and is restrained by ice until the end of its next turn. On a success, a creature takes half the damage and isn't restrained."
+      }
+    ]
+  },
+  "Kobold": {
+    "name": "Kobold",
+    "hit_points": 9,
+    "armor_class": 12,
+    "actions": [
+      {
+        "name": "Dagger",
+        "desc": "_Melee or Ranged Weapon Attack:_ +4 to hit, reach 5 ft. or range 20/60 ft., one target. _Hit:_ 4 (1d4+2) piercing damage."
+      },
+      {
+        "name": "Sling",
+        "desc": "_Ranged Weapon Attack:_ +4 to hit, range 30/120 ft., one target. _Hit:_ 4 (1d4+2) bludgeoning damage."
+      }
+    ]
+  }
+}

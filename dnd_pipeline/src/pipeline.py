@@ -1,13 +1,14 @@
 from prefect import flow, task
-import random
+import os
 from typing import List
 import json
-from pathlib import Path
 from dnd_pipeline.src.utils import (
     fetch_monster_by_index,
     fetch_monster_random
 )
+from dnd_pipeline.src.schema import Monster
 
+output_folder = "./output"
 
 @task
 def get_random_monsters():
@@ -57,16 +58,17 @@ def drop_unecessary_fields(full_dict: dict, fields_to_keep: dict) -> dict:
                 for list_item in monster_v[field_k]:
                     # copy only desired ones into the simplified dict with a list comprehension
                     simplified_dict[monster_k][field_k].append({item : list_item[item] for item in list_item if item in field_v})
-
     return simplified_dict
 
 
-
 @task
-def save_to_json(monsters, path="monsters.json"):
+def save_to_json(dict_to_save, path=os.path.join(output_folder,"monsters.json")):
+    # make sure output folder exists
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    # save to output folder
     with open(path, "w") as f:
-        json.dump(monsters, f, indent=2)
-    print(f"Saved {len(monsters)} monsters to {path}")
+        json.dump(dict_to_save, f, indent=2)
+    print(f"saved {len(dict_to_save)} items to {path}")
 
 
 @flow(name="DND Monster Pipeline")
@@ -81,9 +83,14 @@ def monster_pipeline(monster_list: List[str] = [], fields_to_keep : dict = {}):
     else:
         monsters = get_target_monsters(monster_list)
 
+
+    # Keep only desired fields as per user instructions
     monsters = drop_unecessary_fields(monsters, fields_to_keep)
-    for m in monsters:
-        print()
-        print(m)
-        print(monsters[m])
+
+    # Validate structure with pydantic
+    for k, v in monsters.items():
+        # print(m)
+        # print(monsters[m])
+        Monster(**v)
+
     save_to_json(monsters)
