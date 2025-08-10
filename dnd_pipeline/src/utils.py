@@ -15,8 +15,10 @@ def fetch_monster_by_index(monster: str) -> dict:
     Returns:
         dict: Dictionary with all fields corresponding to the monster
     """
-    response = requests.get(urljoin(base_url, monster))
+    url = urljoin(base_url, monster)
+    response = requests.get(url)
     response.raise_for_status()
+
     return response.json()
 
 
@@ -38,7 +40,8 @@ def fetch_monster_by_nb(monster_nb: int) -> dict:
     Returns:
         dict: Dictionary with all of the monster's data
     """
-    response = requests.get(urljoin(base_url, f"?limit=1&page={monster_nb}"))
+    url = urljoin(base_url, f"?limit=1&page={monster_nb}")
+    response = requests.get(url)
     response.raise_for_status()
     return response.json()["results"][0]
 
@@ -62,7 +65,9 @@ def fetch_monster_random(total_monsters_count: int) -> dict:
         if random_number not in used_numbers:
             used_numbers.add(random_number)
             break
-    response = requests.get(urljoin(base_url, f"?limit=1&page={random_number}"))
+
+    url = urljoin(base_url, f"?limit=1&page={random_number}")
+    response = requests.get(url)
     response.raise_for_status()
     return response.json()["results"][0]
 

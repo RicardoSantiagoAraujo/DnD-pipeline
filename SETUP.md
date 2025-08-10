@@ -27,7 +27,7 @@ docker run --rm  -v $(pwd):/app  dnd_pipeline -h
 To obtain a specific list of monsters based on a list of names:
 ```bash
 docker run --rm  -v $(pwd):/app  dnd_pipeline [-m] [monster1 monster2 monster3]
-docker run --rm  -v $(pwd):/app  dnd_pipeline -m Goblin Skeleton Barbed Devil Dretch Warhorse
+docker run --rm  -v $(pwd):/app  dnd_pipeline -m "Goblin" "Skeleton" "Barbed Devil" "Dretch" "Warhorse"
 ```
 
 To obtain a random list of N monsters:
@@ -59,7 +59,7 @@ python -m dnd_pipeline -h
 To obtain a specific list of monsters based on a list of names:
 ```bash
 python -m dnd_pipeline [-m] [monster1 monster2 monster3]
-python -m dnd_pipeline -m Goblin Skeleton Barbed Devil Dretch Warhorse
+python -m dnd_pipeline -m "Goblin" "Skeleton" "Barbed Devil" "Dretch" "Warhorse"
 ```
 
 To obtain a random list of N monsters:

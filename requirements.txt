@@ -3,3 +3,4 @@ requests
 pydantic
 pytest
 sphinx
+requests-cache
