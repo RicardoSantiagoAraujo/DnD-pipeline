@@ -4,7 +4,11 @@ import time
 import argparse
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description= "\033[32m" + "⚔️🐲🎲🔥 Dungeons and Dragon : The Pipeline  🔥🎲🐲⚔️" + "\033[0m")
+    parser = argparse.ArgumentParser(description= "\033[32m" + "⚔️🐲🎲🔥 Dungeons and Dragon : The Pipeline  🔥🎲🐲⚔️" + "\033[0m",
+            prog="\033[34m" + f'python -m dnd_pipeline' + "\033[0m"
+            )
+
+
     parser.add_argument("-m", "--monsters",  nargs="+",  type=str, help="Space-separated list of monsters to be fetched, each wrapped in quotes (e.g. Monster Name) or written as a dashed code (e.g. monster-name)", default=[])
     parser.add_argument("-r", "--random", type=int, help=" Provide number of monsters if you want a random selection to be fetched", default=None)
     args = parser.parse_args()
