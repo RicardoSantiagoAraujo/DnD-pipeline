@@ -10,15 +10,17 @@ output_folder = "./output"
 
 
 @flow(name="DND Monster Pipeline")
-def monster_pipeline(monster_list: List[str] = [], fields_to_keep: dict = {}):
+def monster_pipeline(monster_list: List[str] = [], n_monsters : int | None = None, fields_to_keep: dict = {}) -> None:
     """Main pipeline function to request qnd output desired data from DnD API
 
     Args:
         monster_list (List[str], optional): List of monsters to be requested. If empty, 5 monsters are selected at random. Defaults to [].
     """
     if len(monster_list) == 0:
-        monsters = my_tasks.get_random_monsters()
+        print(f"Getting {n_monsters} monsters at random ...")
+        monsters = my_tasks.get_random_monsters(n_monsters)
     else:
+        print(f"Getting selected list of {len(monster_list)} monsters ...")
         monsters = my_tasks.get_target_monsters(monster_list)
 
     # Keep only desired fields as per user instructions
@@ -26,8 +28,8 @@ def monster_pipeline(monster_list: List[str] = [], fields_to_keep: dict = {}):
 
     # Validate structure with pydantic
     for k, v in monsters.items():
-        # print(m)
-        # print(monsters[m])
+        print(k)
+        # print(monsters[k])
         Monster(**v)
 
     # convert dictionary of dicts into a list of dicts for the sake of being identical to the provided example

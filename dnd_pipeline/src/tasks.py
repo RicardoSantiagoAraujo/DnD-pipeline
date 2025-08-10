@@ -10,10 +10,10 @@ from dnd_pipeline.src.utils import (
 
 
 @task
-def get_random_monsters():
+def get_random_monsters(n_monsters: int) -> any:
     data_monsters = {}
     total_monsters = fetch_monster_length()
-    for i in range(5):
+    for i in range(n_monsters):
         monster = fetch_monster_random(total_monsters)
         data_monsters[monster["name"]] = monster
     return data_monsters

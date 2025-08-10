@@ -8,7 +8,7 @@ class Action(BaseModel):
 
 
 class Monster(BaseModel):
-    model_config = ConfigDict(extra="forbid")  # raise an error on extra fields in dict
+    # model_config = ConfigDict(extra="forbid")  # raise an error on extra fields in dict
     name: str
     hit_points: int
     armor_class: int
