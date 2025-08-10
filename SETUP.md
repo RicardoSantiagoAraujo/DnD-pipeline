@@ -49,8 +49,21 @@ docker run --rm  -v $(pwd):/app  dnd_pipeline -r 5
 pip install -r requirements.txt
 ```
 
-### 4B. Create a venv
+### 4B. Run the Pipeline with optional arguments
 
+To get help on how to use the pipeline:
 ```bash
-python -m  dnd_pipeline
+python -m dnd_pipeline -h
+```
+
+To obtain a specific list of monsters based on a list of names:
+```bash
+python -m dnd_pipeline [-m] [monster1 monster2 monster3]
+python -m dnd_pipeline -m Goblin Skeleton Barbed Devil Dretch Warhorse
+```
+
+To obtain a random list of N monsters:
+```bash
+python -m dnd_pipeline [-r] [N]
+python -m dnd_pipeline -r 5
 ```
