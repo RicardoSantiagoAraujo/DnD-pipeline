@@ -1,14 +1,20 @@
 from prefect import task
 import os
 import json
-from dnd_pipeline.src.utils import fetch_monster_by_index, fetch_monster_random
+from dnd_pipeline.src.utils import (
+    fetch_monster_by_index,
+    fetch_monster_random,
+    fetch_monster_random,
+    fetch_monster_length,
+)
 
 
 @task
 def get_random_monsters():
     data_monsters = {}
+    total_monsters = fetch_monster_length()
     for i in range(5):
-        monster = fetch_monster_random()
+        monster = fetch_monster_random(total_monsters)
         data_monsters[monster["name"]] = monster
     return data_monsters
 
@@ -64,4 +70,6 @@ def save_to_json(dict_to_save: dict, path: str):
     # save to output folder
     with open(path, "w") as f:
         json.dump(dict_to_save, f, indent=2)
-    print("\033[32m" + f"\n✅ saved {len(dict_to_save)} items to {path} \n" + "\033[0m") ### print in green
+    print(
+        "\033[32m" + f"\n✅ saved {len(dict_to_save)} items to {path} \n" + "\033[0m"
+    )  ### print in green

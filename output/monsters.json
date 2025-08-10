@@ -1,88 +1,100 @@
 [
   {
-    "name": "Goblin",
-    "hit_points": 7,
-    "armor_class": 15,
-    "actions": [
-      {
-        "name": "Scimitar",
-        "desc": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 5 (1d6 + 2) slashing damage."
-      },
-      {
-        "name": "Shortbow",
-        "desc": "Ranged Weapon Attack: +4 to hit, range 80/320 ft., one target. Hit: 5 (1d6 + 2) piercing damage."
-      }
-    ]
-  },
-  {
-    "name": "Skeleton",
-    "hit_points": 13,
-    "armor_class": 13,
-    "actions": [
-      {
-        "name": "Shortsword",
-        "desc": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 5 (1d6 + 2) piercing damage."
-      },
-      {
-        "name": "Shortbow",
-        "desc": "Ranged Weapon Attack: +4 to hit, range 80/320 ft., one target. Hit: 5 (1d6 + 2) piercing damage."
-      }
-    ]
-  },
-  {
-    "name": "Barbed Devil",
-    "hit_points": 110,
-    "armor_class": 15,
+    "name": "Skitterhaunt",
+    "hit_points": 95,
+    "armor_class": 14,
     "actions": [
       {
         "name": "Multiattack",
-        "desc": "The devil makes three melee attacks: one with its tail and two with its claws. Alternatively, it can use Hurl Flame twice."
+        "desc": "The skitterhaunt makes two claw attacks and one sting attack."
       },
       {
         "name": "Claw",
-        "desc": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 6 (1d6 + 3) piercing damage."
+        "desc": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 6 (1d8 + 2) slashing damage plus 5 (1d10) acid damage, and the target is grappled (escape DC 12). The skitterhaunt has two claws, each of which can grapple one target."
       },
       {
-        "name": "Tail",
-        "desc": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 10 (2d6 + 3) piercing damage."
+        "name": "Sting",
+        "desc": "Melee Weapon Attack: +4 to hit, reach 5 ft., one creature. Hit: 7 (1d10 + 2) piercing damage plus 5 (1d10) acid damage."
       },
       {
-        "name": "Hurl Flame",
-        "desc": "Ranged Spell Attack: +5 to hit, range 150 ft., one target. Hit: 10 (3d6) fire damage. If the target is a flammable object that isn't being worn or carried, it also catches fire."
+        "name": "Acid Spray (Recharge 6)",
+        "desc": "The skitterhaunt spits acid in a line 30 feet long and 5 feet wide. Each creature in that line takes 18 (4d8) acid damage, or half damage with a successful DC 14 Dexterity saving throw."
       }
     ]
   },
   {
-    "name": "Dretch",
-    "hit_points": 18,
+    "name": "Blood Hawk",
+    "hit_points": 7,
     "armor_class": 11,
+    "actions": [
+      {
+        "name": "Beak",
+        "desc": "Melee Weapon Attack: +3 to hit, reach 5 ft., one target. Hit: 3 (1d4+1) piercing damage."
+      }
+    ]
+  },
+  {
+    "name": "Duergar",
+    "hit_points": 32,
+    "armor_class": 16,
+    "actions": [
+      {
+        "name": "War Pick",
+        "desc": "_Melee Weapon Attack:_ +4 to hit, reach 5 ft., one target. _Hit:_ 6 (1d8+2) piercing damage, or 11 (2d8+2) piercing damage while enlarged."
+      },
+      {
+        "name": "Javelin",
+        "desc": "_Melee or Ranged Weapon Attack:_ +4 to hit, reach 5 ft. or range 30/120 ft., one target. _Hit:_ 5 (1d6+2) piercing damage, or 9 (2d6+2) piercing damage while enlarged."
+      },
+      {
+        "name": "Invisibility",
+        "desc": "The duergar magically turns invisible until it attacks or uses Enlarge, or until its concentration ends (as if concentrating on a spell). Any equipment the duergar wears or carries is invisible with it."
+      }
+    ]
+  },
+  {
+    "name": "Arcanaphage",
+    "hit_points": 60,
+    "armor_class": 14,
+    "actions": [
+      {
+        "desc": "The arcanaphage makes two tentacle attacks.",
+        "name": "Multiattack"
+      },
+      {
+        "desc": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 13 (2d8 + 4) bludgeoning damage.",
+        "name": "Tentacle"
+      }
+    ]
+  },
+  {
+    "name": "Ice Devil",
+    "hit_points": 180,
+    "armor_class": 18,
     "actions": [
       {
         "name": "Multiattack",
-        "desc": "The dretch makes two attacks: one with its bite and one with its claws."
+        "desc": "The devil makes one bite attack and one claws attack."
       },
       {
         "name": "Bite",
-        "desc": "Melee Weapon Attack: +2 to hit, reach 5 ft., one target. Hit: 3 (1d6) piercing damage."
+        "desc": "Melee Weapon Attack: +9 to hit, reach 5 ft., one target. Hit: 12 (2d6 + 5) piercing damage plus 7 (2d6) cold damage."
       },
       {
         "name": "Claws",
-        "desc": "Melee Weapon Attack: +2 to hit, reach 5 ft., one target. Hit: 5 (2d4) slashing damage."
+        "desc": "Melee Weapon Attack: +9 to hit, reach 5 ft., one target. Hit: 10 (2d4 + 5) slashing damage plus 7 (2d6) cold damage."
       },
       {
-        "name": "Fetid Cloud (1/Day)",
-        "desc": "A 10-foot radius of disgusting green gas extends out from the dretch. The gas spreads around corners, and its area is lightly obscured. It lasts for 1 minute or until a strong wind disperses it. Any creature that starts its turn in that area must succeed on a DC 11 Constitution saving throw or be poisoned until the start of its next turn. While poisoned in this way, the target can take either an action or a bonus action on its turn, not both, and can't take reactions."
-      }
-    ]
-  },
-  {
-    "name": "Warhorse",
-    "hit_points": 19,
-    "armor_class": 11,
-    "actions": [
+        "name": "Spear",
+        "desc": "Melee Weapon Attack: +9 to hit, reach 10 ft., one target. Hit: 14 (2d8 + 5) piercing damage plus 10 (3d6) cold damage. If the target is a creature  it makes a DC 16 Constitution saving throw  becoming slowed for 1 minute on a failure. The target repeats the saving throw at the end of each of its turns  ending the effect on a success."
+      },
       {
-        "name": "Hooves",
-        "desc": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 11 (2d6 + 4) bludgeoning damage."
+        "name": "Ice Wall (1/Day)",
+        "desc": "The devil magically creates a wall of ice on a solid surface it can see within 60 feet. The wall is flat  1 foot thick  and can be up to 50 feet long and 15 feet high. The wall lasts for 1 minute or until destroyed. Each 10-foot section has AC 12  30 hit points  vulnerability to fire damage  and immunity to cold  necrotic  poison  and psychic damage."
+      },
+      {
+        "name": "If the wall enters a creatures space when it appears, the creature is pushed to one side of the wall (creatures choice)",
+        "desc": "The creature then makes a DC 16 Dexterity saving throw  taking 49 (14d6) cold damage on a successful save or half damage on a success."
       }
     ]
   }

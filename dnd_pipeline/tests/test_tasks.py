@@ -3,6 +3,7 @@ from prefect.testing.utilities import prefect_test_harness
 import dnd_pipeline.src.tasks as my_tasks
 import pytest
 
+
 def test__fetch_monster_by_index():
     with prefect_test_harness():
         expected_value = {
@@ -95,11 +96,13 @@ def test__fetch_monster_by_index():
         }
         assert my_tasks.fetch_monster_by_index("goblin") == expected_value
 
+
 @pytest.mark.skip
 def test__fetch_monster_random():
     with prefect_test_harness():
         #  TO DO: compare schema
         assert True == True
+
 
 def test__drop_unnecessary_fields():
     with prefect_test_harness():
