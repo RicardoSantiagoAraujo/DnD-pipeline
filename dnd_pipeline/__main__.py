@@ -4,11 +4,6 @@ import time
 import argparse
 import logging
 
-logging.getLogger("sqlalchemy.pool.impl.AsyncAdaptedQueuePool").setLevel(
-    logging.CRITICAL
-)  # Supress error that is internal to prefect. Imperfect solution but it will do for now
-
-
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(
         description="\033[32m"

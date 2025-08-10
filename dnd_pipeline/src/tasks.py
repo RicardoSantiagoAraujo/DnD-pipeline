@@ -70,13 +70,11 @@ def drop_unnecessary_fields(full_dict: dict, fields_to_keep: dict) -> dict:
 
     # Iterate over dict monsters
     for index, (monster_k, monster_v) in enumerate(full_dict.items()):
-        print(f"{index} - {monster_k}")
         # create an empty dictionary for each monster
         simplified_dict[monster_k] = {}
 
         # iterate over fields that will be copied into the simplified dict
-        for field_k, field_v in fields_to_keep.items():
-            print(f"\t{field_k} : {field_v}")
+        for field_k, field_v in fields_to_keep.items(): 
             # if the value is empty, copy the field into the simplified dict as is
             if field_v == None:
                 simplified_dict[monster_k][field_k] = monster_v[field_k]
