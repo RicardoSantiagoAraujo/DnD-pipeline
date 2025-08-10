@@ -98,6 +98,13 @@ def test__fetch_monster_by_index():
 
 
 @pytest.mark.skip
+def test__fetch_monster_by_nb():
+    with prefect_test_harness():
+        #  TO DO: compare schema
+        assert True == True
+
+
+@pytest.mark.skip
 def test__fetch_monster_random():
     with prefect_test_harness():
         #  TO DO: compare schema

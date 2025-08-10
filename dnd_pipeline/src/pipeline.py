@@ -1,8 +1,6 @@
-from prefect import flow, task
+from prefect import flow
 import os
 from typing import List
-import json
-from dnd_pipeline.src.utils import fetch_monster_by_index, fetch_monster_random
 from dnd_pipeline.src.schema import Monster
 import dnd_pipeline.src.tasks as my_tasks
 
@@ -10,8 +8,12 @@ output_folder = "./output"
 
 
 @flow(name="DND Monster Pipeline")
-def monster_pipeline(monster_list: List[str] = [], n_monsters : int | None = None, fields_to_keep: dict = {}) -> None:
-    """Main pipeline function to request qnd output desired data from DnD API
+def monster_pipeline(
+    monster_list: List[str] = [],
+    n_monsters: int | None = None,
+    fields_to_keep: dict = {},
+) -> None:
+    """Main pipeline/flow function to request qnd output desired data from DnD API
 
     Args:
         monster_list (List[str], optional): List of monsters to be requested. If empty, 5 monsters are selected at random. Defaults to [].
@@ -27,9 +29,8 @@ def monster_pipeline(monster_list: List[str] = [], n_monsters : int | None = Non
     monsters = my_tasks.drop_unnecessary_fields(monsters, fields_to_keep)
 
     # Validate structure with pydantic
-    for k, v in monsters.items():
-        print(k)
-        # print(monsters[k])
+    for index, (k, v) in enumerate(monsters.items()):
+        print(f"🧌\t {index+1} - {k}")
         Monster(**v)
 
     # convert dictionary of dicts into a list of dicts for the sake of being identical to the provided example

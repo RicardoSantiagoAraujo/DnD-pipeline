@@ -12,15 +12,28 @@ cd DnD-pipeline
 ### 2A. Build the Docker Image
 
 ```bash
-docker build -t dnd-pipeline .
+docker build -t dnd_pipeline .
 ```
 
 ---
 
-### 3B. Run the Pipeline
+### 3B. Run the Pipeline with optional arguments
 
+To get help on how to use the pipeline:
 ```bash
-docker run --rm  -v $(pwd):/app  dnd_pipeline
+docker run --rm  -v $(pwd):/app  dnd_pipeline -h
+```
+
+To obtain a specific list of monsters based on a list of names:
+```bash
+docker run --rm  -v $(pwd):/app  dnd_pipeline [-m] [monster1 monster2 monster3]
+docker run --rm  -v $(pwd):/app  dnd_pipeline -m Goblin Skeleton Barbed Devil Dretch Warhorse
+```
+
+To obtain a random list of N monsters:
+```bash
+docker run --rm  -v $(pwd):/app  dnd_pipeline [-r] [N]
+docker run --rm  -v $(pwd):/app  dnd_pipeline -r 5
 ```
 
 ---
@@ -41,5 +54,3 @@ pip install -r requirements.txt
 ```bash
 python -m  dnd_pipeline
 ```
-
-

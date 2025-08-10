@@ -1,36 +1,8 @@
 [
   {
-    "name": "Goblin",
-    "hit_points": 7,
-    "armor_class": 15,
-    "actions": [
-      {
-        "name": "Scimitar",
-        "desc": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 5 (1d6 + 2) slashing damage."
-      },
-      {
-        "name": "Shortbow",
-        "desc": "Ranged Weapon Attack: +4 to hit, range 80/320 ft., one target. Hit: 5 (1d6 + 2) piercing damage."
-      }
-    ]
-  },
-  {
-    "name": "Alchemical Golem",
-    "hit_points": 147,
-    "armor_class": 15,
-    "actions": [
-      {
-        "desc": "The golem makes two slam attacks.",
-        "name": "Multiattack"
-      },
-      {
-        "desc": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 13 (2d8 + 4) bludgeoning damage.",
-        "name": "Slam"
-      },
-      {
-        "desc": "The golem exhales poisonous fumes in a 30-foot cone. Each creature in that area must make a DC 16 Dexterity saving throw, taking 31 (9d6) poison damage on a failed save, or half as much damage on a successful one.",
-        "name": "Poison Breath (Brimstone Infusion Only; Recharge 5-6)"
-      }
-    ]
+    "name": "Frog",
+    "hit_points": 1,
+    "armor_class": 11,
+    "actions": []
   }
 ]
