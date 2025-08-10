@@ -47,6 +47,8 @@ def fetch_monster_by_nb(monster_nb: int) -> dict:
 
 
 used_numbers = set()  # Stores previously used random numbers
+
+
 def fetch_monster_random(total_monsters_count: int) -> dict:
     """Fetch a monster at random without repetition
 
@@ -73,7 +75,7 @@ def fetch_monster_random(total_monsters_count: int) -> dict:
 
 
 def print_elapsed_time(start_time: time) -> None:
-    """ Print elapsed time since a given time
+    """Print elapsed time since a given time
 
     Args:
         start_time (time): the stating time from which the elapsed time is to be determined

@@ -7,13 +7,13 @@ from dnd_pipeline.src.utils import (
     fetch_monster_by_index,
     fetch_monster_by_nb,
     fetch_monster_length,
-    fetch_monster_random
+    fetch_monster_random,
 )
 
 
 @task
 def get_random_monsters(n_monsters: int) -> dict:
-    """ task to get a requested number of monsters at random
+    """task to get a requested number of monsters at random
 
     Args:
         n_monsters (int): the number of monsters to be obtained
@@ -24,7 +24,9 @@ def get_random_monsters(n_monsters: int) -> dict:
     dict_monsters = {}
     total_monsters = fetch_monster_length()
     if n_monsters > total_monsters:
-        print(f"There are not enough monsters in the DB ! Maximum number avalable: {total_monsters}")
+        print(
+            f"There are not enough monsters in the DB ! Maximum number avalable: {total_monsters}"
+        )
         quit()
     available_numbers = list(range(1, total_monsters + 1))
     random.shuffle(available_numbers)
@@ -74,7 +76,7 @@ def drop_unnecessary_fields(full_dict: dict, fields_to_keep: dict) -> dict:
         simplified_dict[monster_k] = {}
 
         # iterate over fields that will be copied into the simplified dict
-        for field_k, field_v in fields_to_keep.items(): 
+        for field_k, field_v in fields_to_keep.items():
             # if the value is empty, copy the field into the simplified dict as is
             if field_v == None:
                 simplified_dict[monster_k][field_k] = monster_v[field_k]
@@ -108,5 +110,7 @@ def save_to_json(dict_to_save: Union[dict, List[dict]], dest_path: str) -> None:
     with open(dest_path, "w") as f:
         json.dump(dict_to_save, f, indent=2)
     print(
-        "\033[32m" + f"\n✅ saved {len(dict_to_save)} items to {dest_path} \n" + "\033[0m"
+        "\033[32m"
+        + f"\n✅ saved {len(dict_to_save)} items to {dest_path} \n"
+        + "\033[0m"
     )  ### print in green

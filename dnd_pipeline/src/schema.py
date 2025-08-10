@@ -8,6 +8,7 @@ class Action(BaseModel):
     Inherits from:
         BaseModel: Provided by Pydantic for data validation and serialization.
     """
+
     name: str
     desc: str
 
@@ -18,6 +19,7 @@ class Monster(BaseModel):
     Inherits from:
         BaseModel: Provided by Pydantic for data validation and serialization.
     """
+
     # model_config = ConfigDict(extra="forbid")  # raise an error on extra fields in dict
     name: str
     hit_points: int

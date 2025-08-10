@@ -3,8 +3,9 @@ from dnd_pipeline.src.utils import print_elapsed_time
 import time
 import argparse
 import requests_cache
+
 # Cache responses for 1 hour (3600 seconds)
-requests_cache.install_cache('my_cache', expire_after=3600)
+requests_cache.install_cache("my_cache", expire_after=3600)
 
 
 if __name__ == "__main__":
