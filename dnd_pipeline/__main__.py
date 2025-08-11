@@ -42,7 +42,7 @@ if __name__ == "__main__":
             + "\n⚠️\tPlease provide --monsters OR --random argument. Exiting pipeline..."
             + "\033[0m"
         )
-        quit()
+        exit(1)
     # HANDLE INCOMPATIBLE CLI ARGUMENTS
     elif len(args.monsters) > 0 and args.random is not None:
         print(
@@ -50,7 +50,7 @@ if __name__ == "__main__":
             + "\n⚠️\tOnly one of --monsters OR --random is allowed at a time. Exiting pipeline..."
             + "\033[0m"
         )
-        quit()
+        exit(1)
         target_monsters = args.monsters
 
     # HANDLE CORRECT CLI ARGUMENTS

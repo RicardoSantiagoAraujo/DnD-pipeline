@@ -3,6 +3,7 @@ import os
 from typing import List
 from dnd_pipeline.src.schema import Monster
 import dnd_pipeline.src.tasks as my_tasks
+from typing import Union, List
 
 output_folder = "./output"
 
@@ -10,7 +11,7 @@ output_folder = "./output"
 @flow(name="DND Monster Pipeline")
 def monster_pipeline(
     monster_list: List[str] = [],
-    n_monsters: int | None = None,
+    n_monsters: Union[int, None] = None,
     fields_to_keep: dict = {},
 ) -> None:
     """Main pipeline/flow function to request qnd output desired data from DnD API
