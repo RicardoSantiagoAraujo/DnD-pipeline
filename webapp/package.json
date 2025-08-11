@@ -4,7 +4,7 @@
     "typescript": "^5.9.2"
   },
   "scripts": {
-    "build:ts": "tsc",
+    "build:ts": "tsc --project ./webapp",
     "build:scss": "sass --no-source-map --update .:.",
     "build": "npm run build:ts && npm run build:scss"
   }
