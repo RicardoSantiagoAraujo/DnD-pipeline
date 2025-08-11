@@ -225,3 +225,11 @@ Icon
 Network Trash Folder
 Temporary Items
 .apdisk
+
+
+# WEBAPP BUILD
+*.css
+*.css.map
+*.js
+*.js.map
+*/node_modules/
