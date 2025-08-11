@@ -1,20 +1,17 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Dungeons and Dragons Pipeline</title>
+  <link rel="icon" href="/favicon.ico" />
+  <link href="/styles/main.css" rel="stylesheet" />
 </head>
 <body>
-  <h1>Dungeons and Dragons: Monsters</h1>
-  <pre id="jsonData"></pre>
-
-  <script>
-    fetch('../output/monsters.json') 
-      .then(response => response.json())
-      .then(data => {
-        document.getElementById('jsonData').textContent = JSON.stringify(data, null, 2);
-      })
-      .catch(error => {
-        console.error('Error loading JSON:', error);
-      });
-  </script>
+  <main>
+    <h1>Dungeons and Dragons: Monsters</h1>
+    <pre id="jsonData" aria-live="polite"></pre>
+  </main>
+  <script src="/scripts/main.js"></script>
 </body>
+</html>
