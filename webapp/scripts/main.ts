@@ -4,7 +4,7 @@ function fetchAndApplyData(): any {
   fetch(json)
     .then((response) => response.json())
     .then((data) => {
-      showJson(data);
+      // showJson(data);
       createMonsters(data);
     })
     .catch((error) => {
@@ -29,6 +29,7 @@ function createMonsters(data: Array<any>): any {
   let list = document.getElementById("monster-list");
   data.forEach((monster) => {
     let monster_element = document.createElement("li");
+    monster_element.classList.add("monster-list__item");
     // Fields to be excluded from AUTOMATIC addition
     let exclude_from_list = ["name", "img_main"];
     var field_list = "";
@@ -39,17 +40,23 @@ function createMonsters(data: Array<any>): any {
           // value = "modify list here"
         }
 
-        field_list += `<div><span>${field}</span> : <span>${value}</span></div>`;
+        field_list += `<li><span class="li__key">${field}</span> : <span class="li__val">${value}</span></li>`;
       }
     }
-    let image = monster.img_main ? monster.img_main : "./assets/images/dnd_logo2.png";
+    let image = monster.img_main
+      ? monster.img_main
+      : "./assets/images/dnd_logo2.png";
 
     monster_element.innerHTML = `
         <div class="monster_container">
           <a href="https://example.com" target="_blank">
-            ${monster.name}
-            <img src=${image} alt="monster Image" style="width: 150px;" />
-            ${field_list}
+            <h1>${monster.name}</h1>
+            <div class="monster__content">
+              <ul class="monster__content__autofilled">
+              ${field_list}
+              </ul>
+              <img src=${image} alt="monster Image" style="width: 150px;" />
+            </div>
           </a>
         </div>
         `;
