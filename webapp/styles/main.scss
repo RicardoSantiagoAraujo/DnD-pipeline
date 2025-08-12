@@ -1,0 +1,122 @@
+@use 'sass:color';
+
+// Variables
+$primary-color: #3498db;
+$primary-color-dark: color.scale(#3498db, $lightness: -5%); // #002447
+$secondary-color: #2ecc71;
+$font-stack: 'Segoe UI', sans-serif;
+
+$header-height: 15vh;
+
+
+
+html {
+    padding: 0px;
+    margin: 0px;
+}
+
+// Base Styles
+body {
+    font-family: $font-stack;
+    background-color: #f5f5f5;
+    color: #333;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+
+}
+
+
+// Header
+header {
+    height: $header-height;
+    width: 100vw;
+    padding: 20px 0px 10px;
+    position: fixed;
+    top: 0px;
+    background-color: $primary-color;
+    opacity: 1;
+    background-image: linear-gradient(135deg, $primary-color-dark 25%, transparent 25%), linear-gradient(225deg, $primary-color-dark 25%, transparent 25%), linear-gradient(45deg, $primary-color-dark 25%, transparent 25%), linear-gradient(315deg, $primary-color-dark 25%, $primary-color 25%);
+    background-position: 5px 0, 5px 0, 0 0, 0 0;
+    background-size: 10px 10px;
+    background-repeat: repeat;
+    color: white;
+    text-align: center;
+
+    h1 {
+        display: none;
+        margin: 0;
+        font-size: 2rem;
+    }
+
+    img {
+        height: 100%;
+        filter: blur(0px)drop-shadow(0 0 1px rgb(0, 0, 0))drop-shadow(0 0 10px rgba(0, 0, 255, 0.568));
+        transition: 2s;
+        // animation: glowBg 3s alternate infinite;
+    }
+}
+
+@keyframes glowDecoration {
+    0% {
+        opacity: 0.2;
+        transform: translate(50%, -50%)rotate(0deg)scale(0.9, 0.7);
+        filter: hue-rotate(50deg)blur(3px);
+        background: radial-gradient(#e66465, #03030d, #9198e500, #9198e500);
+    }
+
+    50% {
+        opacity: 1;
+        transform: translate(50%, -50%)rotate(180deg)scale(1.1, 0.9);
+        filter: hue-rotate(180deg)blur(0px);
+        background: radial-gradient(#2a0404, #ffffff, #9198e500, #9198e500);
+    }
+
+    100% {
+        opacity: 0.2;
+        transform: translate(50%, -50%)rotate(360deg)scale(0.9, 0.7);
+        filter: hue-rotate(50deg)blur(3px);
+        background: radial-gradient(#e66465, #9198e5, #9198e500, #9198e500);
+    }
+}
+
+@keyframes glowBg {
+    0% {
+        // background: radial-gradient(#e66465, #9198e5,#9198e500, #9198e500);
+        filter: blur(0px)hue-rotate(90deg)brightness(2);
+    }
+
+    50% {
+        filter: blur(1px)hue-rotate(180deg);
+    }
+
+    100% {
+        // background: radial-gradient(#9198e5, #e66465,#9198e500, #9198e500);
+        filter: blur(0px)hue-rotate(-90deg)brightness(0.1);
+    }
+}
+
+main {
+    padding-top: $header-height*1.5;
+
+    #monster-list__container {
+        ul {
+            list-style: none;
+            padding: 0px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+
+
+            li {
+                background-color: rgb(243, 228, 228);
+                padding: 20px;
+                border-radius: 10px;
+                width: 80%;
+                height: fit-content;
+            }
+        }
+    }
+}

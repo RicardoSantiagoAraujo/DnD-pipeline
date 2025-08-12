@@ -10,13 +10,20 @@
 </head>
 
 <body>
-    <main>
+    <header>
         <h1>Dungeons and Dragons: Monsters</h1>
         <img src="./assets/images/dnd_logo1.png">
+    </header>
+    <main>
+        <section id="monster-list__container">
         <ul id="monster-list" aria-live="polite">
             <!-- monsters get injected here -->
         </ul>
+        </section>
+
+        <section>
         <pre id="jsonData" aria-live="polite"></pre>
+        </section>
     </main>
     <script src="./scripts/main.js"></script>
 </body>
