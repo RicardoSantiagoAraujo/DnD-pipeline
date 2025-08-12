@@ -1,17 +1,24 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dungeons and Dragons Pipeline</title>
-  <link rel="icon" href="/favicon.ico" />
-  <link href="./styles/main.css" rel="stylesheet" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dungeons and Dragons Pipeline</title>
+    <link rel="icon" href="/favicon.ico" />
+    <link href="./styles/main.css" rel="stylesheet" />
 </head>
+
 <body>
-  <main>
-    <h1>Dungeons and Dragons: Monsters</h1>
-    <pre id="jsonData" aria-live="polite"></pre>
-  </main>
-  <script src="./scripts/main.js"></script>
+    <main>
+        <h1>Dungeons and Dragons: Monsters</h1>
+        <img src="./assets/images/dnd_logo1.png">
+        <ul id="monster-list" aria-live="polite">
+            <!-- monsters get injected here -->
+        </ul>
+        <pre id="jsonData" aria-live="polite"></pre>
+    </main>
+    <script src="./scripts/main.js"></script>
 </body>
+
 </html>

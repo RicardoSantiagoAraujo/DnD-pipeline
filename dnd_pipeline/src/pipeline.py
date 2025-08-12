@@ -30,9 +30,9 @@ def monster_pipeline(
     monsters = my_tasks.drop_unnecessary_fields(monsters, fields_to_keep)
 
     # Validate structure with pydantic
-    print("\n🔮🪄\ List of monsters:")
+    print("\n🔮🪄  List of monsters:")
     for index, (k, v) in enumerate(monsters.items()):
-        print(f"\t🧌\ {index+1} - {k}")
+        print(f"\t🧌  {index+1} - {k}")
         Monster(**v)
 
     # convert dictionary of dicts into a list of dicts for the sake of being identical to the provided example

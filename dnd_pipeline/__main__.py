@@ -65,8 +65,13 @@ if __name__ == "__main__":
     # For the time being, any updates here must also be performed in monster schema
     fields_to_keep = {
         "name": None,
+        "desc" : None,
+        "size" : None,
+        "type" : None,
+        "challenge_rating": None,
         "hit_points": None,
         "armor_class": None,
+        "img_main" : None,
         "actions": ["name", "desc"],
     }
 
