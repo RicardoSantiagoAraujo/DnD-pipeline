@@ -23,6 +23,11 @@ class Monster(BaseModel):
     name: str
     hit_points: int
     armor_class: int
+    desc: str
+    size : str
+    type: str
+    challenge_rating: str
+    img_main: str
     actions: List[Action]
 
     @classmethod
