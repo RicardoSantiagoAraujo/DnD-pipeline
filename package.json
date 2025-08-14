@@ -4,10 +4,10 @@
     "typescript": "^5.9.2"
   },
   "scripts": {
-    "install:packages": "npm install --prefix ./webapp",
+    "build:packages": "npm install --prefix ./webapp",
     "build:ts": "tsc --project ./webapp",
     "build:scss": "sass --no-source-map --update .:.",
-    "build": "npm run install.packages && npm run build:ts && npm run build:scss"
+    "build": "npm run build:packages && npm run build:ts && npm run build:scss"
   },
   "dependencies": {
     "marked": "^16.1.2"
