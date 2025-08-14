@@ -1,5 +1,5 @@
 from pydantic import BaseModel, ConfigDict
-from typing import List , get_origin, get_args
+from typing import List, Union , get_origin, get_args
 
 class Action(BaseModel):
     """Schema for the action data model
@@ -27,7 +27,7 @@ class Monster(BaseModel):
     size : str
     type: str
     challenge_rating: str
-    img_main: str
+    img_main: Union[str, None]
     actions: List[Action]
 
     @classmethod
@@ -44,6 +44,6 @@ class Monster(BaseModel):
                     dict[attr] = inner_fields
                 else:
                     dict[attr] = ['<unknown inner type>']
-            else:  
+            else:
                 dict[attr] = None
         return dict
