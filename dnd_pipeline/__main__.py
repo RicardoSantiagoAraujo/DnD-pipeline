@@ -1,9 +1,10 @@
 from dnd_pipeline.src.pipeline import monster_pipeline
 from dnd_pipeline.src.utils import print_elapsed_time
 import time
+import json
 import argparse
 import requests_cache
-
+from dnd_pipeline.src.schema import Monster
 # Cache responses for 1 hour (3600 seconds)
 requests_cache.install_cache("my_cache", expire_after=3600)
 
@@ -63,7 +64,7 @@ if __name__ == "__main__":
 
     # 2 ==== Specify which fields and subfields you want.
     # For the time being, any updates here must also be performed in monster schema
-    fields_to_keep = {
+    fields_to_keep_old = {
         "name": None,
         "desc" : None,
         "size" : None,
@@ -73,7 +74,12 @@ if __name__ == "__main__":
         "armor_class": None,
         "img_main" : None,
         "actions": ["name", "desc"],
-    }
+    } 
+    # ALTERNATIVELY, you can use the Monster schema to get the fields dynamically
+    print(fields_to_keep_old)
+    fields_to_keep = Monster.get_attribute_dict() 
+    print(fields_to_keep)
+    print(fields_to_keep_old == fields_to_keep)
 
     # 3 ==== Run prefect pipeline
     start_time = time.time()  # record start
