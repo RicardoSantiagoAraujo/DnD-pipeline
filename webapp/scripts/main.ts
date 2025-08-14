@@ -1,3 +1,7 @@
+// import { marked } from "https://cdn.jsdelivr.net/npm/marked/lib/marked.esm.js";
+import { marked } from "../node_modules/marked/lib/marked.esm.js"
+
+
 const json = "../output/monsters.json";
 
 function fetchAndApplyData(): any {
@@ -27,6 +31,7 @@ function createMonsters(data: Array<any>): any {
    * Creates the monster elements in the doc
    */
   let list = document.getElementById("monster-list");
+
   data.forEach((monster) => {
     let monster_element = document.createElement("li");
     monster_element.classList.add("monster-list__item");
@@ -35,6 +40,13 @@ function createMonsters(data: Array<any>): any {
     var field_list = "";
     for (var field in monster) {
       let value = monster[field];
+      console.log(value);
+      if (typeof value === "string"){
+        // Convert any markdown to html
+        value = marked(value);
+        // exclude paragraph tags
+        value = value.replace(/<\/?p>/g, "");
+      }
       if (!exclude_from_list.includes(field) && value != null && value != "") {
         if (Array.isArray(value)) {
           // value = "modify list here"
@@ -43,6 +55,7 @@ function createMonsters(data: Array<any>): any {
         field_list += `<li><span class="li__key">${field}</span> : <span class="li__val">${value}</span></li>`;
       }
     }
+
     let image = monster.img_main
       ? monster.img_main
       : "./assets/images/dnd_logo2.png";
