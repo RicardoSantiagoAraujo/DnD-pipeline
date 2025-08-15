@@ -1,6 +1,5 @@
 // import { marked } from "https://cdn.jsdelivr.net/npm/marked/lib/marked.esm.js";
-import { marked } from "../node_modules/marked/lib/marked.esm.js"
-
+import { marked } from "../node_modules/marked/lib/marked.esm.js";
 
 const json = "../output/monsters.json";
 
@@ -37,11 +36,11 @@ function createMonsters(data: Array<any>): any {
     monster_element.classList.add("monster-list__item");
     // Fields to be excluded from AUTOMATIC addition
     let exclude_from_list = ["name", "img_main"];
-    var field_list = "";
+    var field_rows = "";
     for (var field in monster) {
       let value = monster[field];
       console.log(value);
-      if (typeof value === "string"){
+      if (typeof value === "string") {
         // Convert any markdown to html
         value = marked(value);
         // exclude paragraph tags
@@ -51,23 +50,24 @@ function createMonsters(data: Array<any>): any {
         if (Array.isArray(value)) {
           // value = "modify list here"
         }
-
-        field_list += `<li><span class="li__key">${field}</span> : <span class="li__val">${value}</span></li>`;
+        field_rows += `<tr><td class="li__key">${field}</td> <td class="li__val">${value}</td></tr>`;
       }
     }
 
     let image = monster.img_main
       ? monster.img_main
-      : "./assets/images/dnd_logo2.png";
+      : "./assets/images/dnd_logo2_inverted.png";
 
     monster_element.innerHTML = `
         <div class="monster_container">
           <a href="https://example.com" target="_blank">
             <h1>${monster.name}</h1>
             <div class="monster__content">
-              <ul class="monster__content__autofilled">
-              ${field_list}
-              </ul>
+              <table class="monster__content__autofilled">
+                <tbody>
+                  ${field_rows}
+                </tbody>
+              </table>
               <img src=${image} alt="monster Image" style="width: 150px;" />
             </div>
           </a>
