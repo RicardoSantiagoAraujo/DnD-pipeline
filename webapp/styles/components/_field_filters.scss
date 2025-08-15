@@ -1,0 +1,20 @@
+@use '../variables/colors' as c;
+
+ .filters__container{
+  background-color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  flex-wrap: wrap;
+  gap: 30px;
+  width: fit-content;
+  margin: auto;
+  padding: 10px;
+  border-radius: 10px;
+  label{
+    text-transform: capitalize;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+ }

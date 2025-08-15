@@ -7,8 +7,9 @@ function fetchAndApplyData(): any {
   fetch(json)
     .then((response) => response.json())
     .then((data) => {
+      createFilters(data);
       showJson(data);
-      createMonsters(data);
+      showMonsterList(data);
     })
     .catch((error) => {
       console.error("Error loading JSON:", error);
@@ -17,7 +18,7 @@ function fetchAndApplyData(): any {
 
 fetchAndApplyData();
 
-function showJson(data: Array<any>): any {
+function showJson(data: Array<any>): void {
   document.getElementById("jsonData")!.textContent = JSON.stringify(
     data,
     null,
@@ -25,7 +26,7 @@ function showJson(data: Array<any>): any {
   );
 }
 
-function createMonsters(data: Array<any>): any {
+function showMonsterList(data: Array<any>): void {
   /**
    * Creates the monster elements in the doc
    */
@@ -50,14 +51,21 @@ function createMonsters(data: Array<any>): any {
           var subfield_list = "";
           for (var subfield in value) {
             const keyValueString = Object.entries(value[subfield])
-              .map(([key, value]) => `<span class=li__key>${key}</span>: <span class=li__val>${value}</span>`)
+              .map(
+                ([key, value]) =>
+                  `<span class=li__key>${key}</span>: <span class=li__val>${value}</span>`
+              )
               .join(", ");
 
             subfield_list += `<li>${keyValueString}`;
           }
           value = `<ul class="subfield-list">${subfield_list}</ul>`;
         }
-        field_rows += `<tr><td class="td__key">${field.replace(/_/g, ' ')}</td> <td class="td__val">${value}</td></tr>`;
+        var field_key = field.replace(
+          /_/g,
+          " "
+        )
+        field_rows += `<tr data-field=${field_key}><td class="td__key">${field_key}</td> <td class="td__val">${value}</td></tr>`;
       }
     }
 
@@ -84,29 +92,58 @@ function createMonsters(data: Array<any>): any {
   });
 }
 
+function createFilters(data: Array<any>): void {
+  var filters = document.querySelector(".filters__container");
+  for (const [key, value] of Object.entries(data[0])) {
+    console.log(`${key}: ${value}`);
 
+    // Create the checkbox input element
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.id = "myCheckbox";
+    checkbox.checked = true; // default state
 
+    // Create a label for the checkbox
+    const label = document.createElement("label");
+    label.htmlFor = checkbox.id;
+    label.textContent = key.replace(/_/g, " ");
+
+    // Append to the DOM (e.g., to the body)
+    label.appendChild(checkbox);
+    filters.appendChild(label);
+
+    // Optional: add event listener 
+    checkbox.addEventListener("change", () => {
+      console.log(
+        `Checkbox for "${label.textContent}" is now: ${checkbox.checked ? "checked" : "unchecked"}`
+      );
+    });
+  }
+}
 
 //////////////////////////////////////////////////////////////////////////////
 // json/list switch
 
-const elementA = document.getElementById('monster-list__container') as HTMLElement;
-const elementB = document.getElementById('json__container') as HTMLElement;
-const toggleButton = document.getElementById('toggle-button') as HTMLButtonElement;
+const elementA = document.getElementById(
+  "monster-list__container"
+) as HTMLElement;
+const elementB = document.getElementById("json__container") as HTMLElement;
+const toggleButton = document.getElementById(
+  "toggle-button"
+) as HTMLButtonElement;
 
 let showA = true;
 
-toggleButton.addEventListener('click', () => {
+toggleButton.addEventListener("click", () => {
   if (showA) {
-    elementA.style.display = 'none';
-    elementB.style.display = 'block';
+    elementA.style.display = "none";
+    elementB.style.display = "block";
   } else {
-    elementA.style.display = 'block';
-    elementB.style.display = 'none';
+    elementA.style.display = "block";
+    elementB.style.display = "none";
   }
   showA = !showA;
 });
-
 
 //////////////////////////////////////////////////////////////////////////////
 // Back to top button
@@ -120,15 +157,13 @@ window.onscroll = function () {
 };
 
 window.addEventListener("scroll", scrollFunction);
-var dist_threshold = 400
+var dist_threshold = 400;
 
 function scrollFunction() {
-  var position = document.documentElement.scrollTop
-  mybutton.style.transition = "visibility 0.5s, opacity 0.5s, transform 0.2s, background-color 0.2s";
-  if (
-    document.body.scrollTop > dist_threshold ||
-    position > dist_threshold
-  ) {
+  var position = document.documentElement.scrollTop;
+  mybutton.style.transition =
+    "visibility 0.5s, opacity 0.5s, transform 0.2s, background-color 0.2s";
+  if (document.body.scrollTop > dist_threshold || position > dist_threshold) {
     // mybutton.style.display = "block";
     mybutton.style.opacity = "1";
     mybutton.style.visibility = "visible";
