@@ -46,6 +46,7 @@ header {
     background-repeat: repeat;
     color: white;
     text-align: center;
+    box-shadow: 1px 3px 5px rgba(0, 0, 0, 0.271);
 
     h1 {
         display: none;
@@ -165,6 +166,7 @@ li.monster-list__item {
 
     h1 {
         height: $item-header-height;
+        text-shadow: -1px -1px 1px white;
         display: flex;
         align-items: center;
         /* vertical center */
@@ -223,7 +225,7 @@ li.monster-list__item {
                 }
 
                 padding: 0px;
-                padding-left: 15px;
+                padding-left: 25px;
 
                 li {
                     border-bottom: rgba(0, 0, 0, 0.143) solid 0.5px;
@@ -236,5 +238,21 @@ li.monster-list__item {
                 }
             }
         }
+    }
+}
+
+
+footer{
+    background-color: $primary-color;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    flex-direction: row;
+    padding: 10px 3px;
+    color: black;
+    a{
+        text-decoration: none;
+        color: black;
+        font-weight: bold;
     }
 }
