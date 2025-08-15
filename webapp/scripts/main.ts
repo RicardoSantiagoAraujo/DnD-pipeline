@@ -48,9 +48,18 @@ function createMonsters(data: Array<any>): any {
       }
       if (!exclude_from_list.includes(field) && value != null && value != "") {
         if (Array.isArray(value)) {
-          // value = "modify list here"
+          var subfield_list = "";
+          for (var subfield in value) {
+            console.log(value[subfield]);
+            const keyValueString = Object.entries(value[subfield])
+              .map(([key, value]) => `<span class=li__key>${key}</span>: <span class=li__val>${value}</span>`)
+              .join(", ");
+
+            subfield_list += `<li>${keyValueString}`;
+          }
+          value = `<ul class="subfield-list">${subfield_list}</ul>`;
         }
-        field_rows += `<tr><td class="li__key">${field}</td> <td class="li__val">${value}</td></tr>`;
+        field_rows += `<tr><td class="td__key">${field}</td> <td class="td__val">${value}</td></tr>`;
       }
     }
 

@@ -169,7 +169,7 @@ li.monster-list__item {
                 text-align: left;
             }
 
-            .li__key {
+            .td__key {
                 font-weight: bold;
                 color: rgb(91, 91, 91);
                 text-align: right;
@@ -180,9 +180,23 @@ li.monster-list__item {
                 background-color: color.scale($primary-color, $alpha: -90%); // #002447;
             }
 
-            .li__val {
+            .td__val {
                 text-align: left;
                 border-top: $border-style;
+            }
+
+            .subfield-list {
+                list-style: decimal;
+                padding: 0px;
+                padding-left: 15px;
+                
+                li {
+                    border-bottom: rgba(0, 0, 0, 0.143) solid 0.5px;
+                    padding: 5px 3px;
+                }
+                .li__key {
+                    font-weight: bold;
+                }
             }
         }
     }
