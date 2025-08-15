@@ -1,0 +1,70 @@
+@use '../variables/colors' as c;
+
+
+.switch__container {
+  width: fit-content;
+  padding: 10px 30px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  background-color: white;
+  margin: auto;
+  border-radius: 50px;
+
+  .label-text{
+    font-weight: bold;
+    min-width: 70px;
+    text-align: center;
+  }
+}
+
+/* Switch container */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 60px;
+  height: 34px;
+}
+
+/* Hide default checkbox */
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+/* Slider design */
+.slider {
+  position: absolute;
+  cursor: pointer;
+  background-color: c.$secondary-color;
+  border-radius: 34px;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  transition: 0.4s;
+}
+
+/* Toggle circle inside the slider */
+.slider:before {
+  content: "";
+  position: absolute;
+  height: 26px;
+  width: 26px;
+  left: 4px;
+  bottom: 4px;
+  background-color: white;
+  border-radius: 50%;
+  transition: 0.4s;
+}
+
+/* On toggle checked */
+input:checked+.slider {
+  background-color: c.$primary-color;
+}
+
+input:checked+.slider:before {
+  transform: translateX(26px);
+}

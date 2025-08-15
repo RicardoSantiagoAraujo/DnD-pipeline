@@ -1,0 +1,5 @@
+@use 'sass:color';
+
+$primary-color: #3498db;
+$primary-color-dark: color.scale(#3498db, $lightness: -5%); // #002447
+$secondary-color: #2ecc71;

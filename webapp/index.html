@@ -6,7 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dungeons and Dragons Pipeline</title>
     <link rel="icon" href="/favicon.ico" />
-    <link href="./styles/main.css" rel="stylesheet" />
+    <link href="./styles/main.css" rel="stylesheet" />    <!-- font awesome -->
+    <script src="https://kit.fontawesome.com/eacf416729.js" crossorigin="anonymous"></script>
 </head>
 
 <body>
@@ -15,22 +16,39 @@
         <img src="./assets/images/dnd_logo1.png">
     </header>
     <main>
+        <div class="switch__container">
+            <span class="label-text">Card List</span>
+            <label class="switch">
+                <input type="checkbox" id="toggle-button">
+                <span  class="slider"></span>
+            </label>
+            <span class="label-text">JSON</span>
+        </div>
+        <!-- LIST OF MONSTERS -->
         <section id="monster-list__container">
         <ul id="monster-list" aria-live="polite">
             <!-- monsters get injected here -->
         </ul>
         </section>
-
-        <section>
+        <!-- RAW JSON -->
+        <section id="json__container">
         <pre id="jsonData" aria-live="polite"></pre>
         </section>
     </main>
-    <script type="module"  src="./scripts/main.js"></script>
+
+    <!-- back-to-top button -->
+    <button type="button" class="btn btn-dark btn-floating btn-md" id="btn-back-to-top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
     <footer>
         <div>Dungeons and Dragons: Monsters Pipeline</div>
         <div>Data recovered from the <a href="https://api.open5e.com/">Official DnD API</a> using the pipeline orchestration tool <a href="https://www.prefect.io/">Prefect</a></div>
         <div>Project by Ricardo Santiago Araújo</a></div>
     </footer>
+
+    <script type="module"  src="./scripts/main.js"></script>
+
 </body>
 
 </html>
