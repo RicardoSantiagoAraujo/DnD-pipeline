@@ -7,6 +7,7 @@ $secondary-color: #2ecc71;
 $font-stack: 'Segoe UI', sans-serif;
 
 $header-height: 15vh;
+$item-header-height: 50px;
 $width-monster-list__item: 80%;
 
 
@@ -105,7 +106,27 @@ main {
 
     #monster-list__container {
         #monster-list {
-            list-style: none;
+            list-style: decimal;
+
+            >li::marker {
+                color: white;
+                font-size: x-large;
+            }
+
+            >li::before {
+                content: "";
+                position: absolute;
+                right: 100%;
+                top: 0px;
+                width: 5em;
+                height: $item-header-height;
+                z-index: -1;
+                background-color: orange;
+                /* marker background */
+                border-radius: 0% 0 0 5000px;
+                /* makes it a circle */
+            }
+
             padding: 0px;
             display: flex;
             flex-direction: column;
@@ -125,10 +146,13 @@ li.monster-list__item {
     position: relative;
     border: 10px;
     box-shadow: 1px 1px 5px rgba(0, 0, 0, 0.291);
-    transition: 0.2s ease-in-out;
+    transition: 0.4s ease-in-out;
+
+    border-right: 0px $secondary-color solid;
 
     &:hover {
-        width: $width-monster-list__item * 1.01;
+        // width: $width-monster-list__item * 1.01;
+        border-right: 20px $primary-color solid
     }
 
 
@@ -140,8 +164,13 @@ li.monster-list__item {
     ;
 
     h1 {
+        height: $item-header-height;
+        display: flex;
+        align-items: center;
+        /* vertical center */
+        justify-content:flex-start;
         background-color: $secondary-color;
-        padding: 5px 10px 5px 30px;
+        padding: 0px 10px 0px 30px;
         margin: 0;
     }
 
@@ -171,6 +200,7 @@ li.monster-list__item {
 
             .td__key {
                 font-weight: bold;
+                text-transform: capitalize;
                 color: rgb(91, 91, 91);
                 text-align: right;
                 border-top: $border-style;
@@ -187,15 +217,22 @@ li.monster-list__item {
 
             .subfield-list {
                 list-style: decimal;
+
+                li::marker {
+                    color: rgb(126, 126, 126);
+                }
+
                 padding: 0px;
                 padding-left: 15px;
-                
+
                 li {
                     border-bottom: rgba(0, 0, 0, 0.143) solid 0.5px;
                     padding: 5px 3px;
                 }
+
                 .li__key {
                     font-weight: bold;
+                    text-transform: capitalize;
                 }
             }
         }

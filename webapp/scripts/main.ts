@@ -39,7 +39,6 @@ function createMonsters(data: Array<any>): any {
     var field_rows = "";
     for (var field in monster) {
       let value = monster[field];
-      console.log(value);
       if (typeof value === "string") {
         // Convert any markdown to html
         value = marked(value);
@@ -50,7 +49,6 @@ function createMonsters(data: Array<any>): any {
         if (Array.isArray(value)) {
           var subfield_list = "";
           for (var subfield in value) {
-            console.log(value[subfield]);
             const keyValueString = Object.entries(value[subfield])
               .map(([key, value]) => `<span class=li__key>${key}</span>: <span class=li__val>${value}</span>`)
               .join(", ");
@@ -59,7 +57,7 @@ function createMonsters(data: Array<any>): any {
           }
           value = `<ul class="subfield-list">${subfield_list}</ul>`;
         }
-        field_rows += `<tr><td class="td__key">${field}</td> <td class="td__val">${value}</td></tr>`;
+        field_rows += `<tr><td class="td__key">${field.replace(/_/g, ' ')}</td> <td class="td__val">${value}</td></tr>`;
       }
     }
 
