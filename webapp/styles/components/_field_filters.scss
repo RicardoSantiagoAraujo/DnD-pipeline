@@ -1,20 +1,75 @@
 @use '../variables/colors' as c;
+@use '../variables/dimensions' as d;
 
- .filters__container{
+.filters__container {
   background-color: white;
-  display: flex;
-  align-items: center;
-  justify-content: space-evenly;
-  flex-wrap: wrap;
-  gap: 30px;
-  width: fit-content;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr); // 4 columns
+  gap: 0px;
+  width: d.$width-monster-list__item;
   margin: auto;
   padding: 10px;
   border-radius: 10px;
-  label{
-    text-transform: capitalize;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+
+}
+
+
+label {
+  // display: inline-block;
+  position: relative;
+  padding-left: 30px;
+  margin: 10px;
+  cursor: pointer;
+  font-size: 16px;
+  user-select: none;
+  text-transform: capitalize;
+  display: flex;
+  align-items: center;
+  justify-content:flex-start;
+
+  input[type="checkbox"] {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+
+    &:checked~.checkmark {
+      background-color: c.$secondary-color;
+      border-color: c.$secondary-color;
+
+      &:after {
+        display: block;
+      }
+    }
   }
- }
+
+  .checkmark {
+    position: absolute;
+    top: 50%;
+    left: 0%;
+    transform: translateY(-50%);
+    height: 20px;
+    width: 20px;
+    background-color: white;
+    border: 2px solid #ccc;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+
+    &:after {
+      content: "";
+      position: absolute;
+      display: none;
+
+      left: 6px;
+      top: 2px;
+      width: 5px;
+      height: 10px;
+      border: solid white;
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg);
+    }
+  }
+
+  &:hover input~.checkmark {
+    border-color: #999;
+  }
+}

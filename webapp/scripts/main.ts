@@ -100,8 +100,10 @@ function createFilters(data: Array<any>): void {
     // Create the checkbox input element
     const checkbox = document.createElement("input");
     checkbox.type = "checkbox";
-    checkbox.id = "myCheckbox";
+    checkbox.id = `checkbox-${key}`;
     checkbox.checked = true; // default state
+    const checkmark = document.createElement("span");
+    checkmark.classList.add("checkmark");
 
     // Create a label for the checkbox
     const label = document.createElement("label");
@@ -110,9 +112,10 @@ function createFilters(data: Array<any>): void {
 
     // Append to the DOM (e.g., to the body)
     label.appendChild(checkbox);
+    label.appendChild(checkmark);
     filters.appendChild(label);
 
-    // Optional: add event listener 
+    // Optional: add event listener
     checkbox.addEventListener("change", () => {
       console.log(
         `Checkbox for "${label.textContent}" is now: ${checkbox.checked ? "checked" : "unchecked"}`

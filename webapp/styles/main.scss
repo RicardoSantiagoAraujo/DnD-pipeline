@@ -100,17 +100,22 @@ header {
 main {
     padding-top: d.$header-height*1.5;
     padding-bottom: d.$header-height*1;
+    min-height: 100vh;
 
+    #json__container {
+        display: none;
+        #jsonData {
+            background-color: rgba(255, 255, 255, 0.667);
+            width: 50vw;
+            margin: auto;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 10px;
+            overflow-x: scroll;
+        }
 
-    #jsonData {
-        background-color: rgba(255, 255, 255, 0.667);
-        width: 50vw;
-        margin: auto;
-        border-radius: 10px;
-        padding: 20px;
-        margin-top: 10px;
-        overflow-x: scroll;
     }
+
 
     #monster-list__container {
         #monster-list {
