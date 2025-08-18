@@ -8,7 +8,7 @@
   justify-content: center;
   align-items: center;
   gap: 10px;
-  background-color: white;
+  background-color: rgba(255, 255, 255, 0.7);
   margin: 10px auto 50px;
   border-radius: 50px;
 
@@ -21,10 +21,11 @@
 }
 
 /* Switch container */
+$switch-width: 46px;
 .switch {
   position: relative;
   display: inline-block;
-  width: 60px;
+  width: $switch-width;
   height: 34px;
 }
 
@@ -54,7 +55,7 @@
   position: absolute;
   height: 26px;
   width: 26px;
-  left: 4px;
+  left: 2px;
   bottom: 4px;
   background-color: white;
   border-radius: 50%;
@@ -67,5 +68,5 @@ input:checked+.slider {
 }
 
 input:checked+.slider:before {
-  transform: translateX(26px);
+  transform: translateX($switch-width);
 }

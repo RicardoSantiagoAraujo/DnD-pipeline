@@ -105,12 +105,13 @@ main {
     #json__container {
         display: none;
         #jsonData {
+            $json-padding: 20px;
             background-color: rgba(255, 255, 255, 0.667);
-            width: 50vw;
+            width: calc(d.$width-monster-list__item - $json-padding);
             margin: auto;
             border-radius: 10px;
-            padding: 20px;
-            margin-top: 10px;
+            padding: $json-padding;
+            margin-top: 20px;
             overflow-x: scroll;
         }
 
