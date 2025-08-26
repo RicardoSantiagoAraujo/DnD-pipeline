@@ -1,13 +1,17 @@
 // import { marked } from "https://cdn.jsdelivr.net/npm/marked/lib/marked.esm.js";
 import { marked } from "../node_modules/marked/lib/marked.esm.js";
 
+// list of fields to be excluded from monster objects on display
+var exclude_from_list = new Set<string>();
+
+
 export function fetchAndApplyData(json: string): any {
     fetch(json)
       .then((response) => response.json())
       .then((data) => {
         createFilters(data);
         updateJsonDisplay(data);
-        updateMonsterList(data);
+        updateMonsterList(data, exclude_from_list);
       })
       .catch((error) => {
         console.error("Error loading JSON:", error);
@@ -24,7 +28,7 @@ export function updateJsonDisplay(data: Array<any>): void {
     );
   }
 
-export function updateMonsterList(data: Array<any>): void {
+export function updateMonsterList(data: Array<any>, exclusion_list: Set<string>): void {
     /**
      * Creates the monster elements in the doc
      */
@@ -76,14 +80,14 @@ export function updateMonsterList(data: Array<any>): void {
       monster_element.innerHTML = `
           <div class="monster_container">
             <a href="https://example.com" target="_blank">
-              <h1>${monster.name}</h1>
+              ${ !exclusion_list.has("name") ? `<h1>${monster.name}</h1>` : null}
               <div class="monster__content">
                 <table class="monster__content__autofilled">
                   <tbody>
                     ${field_rows}
                   </tbody>
                 </table>
-                <img src=${image} alt="monster Image" style="width: 150px;" />
+                ${ !exclusion_list.has("img_main") ? `<img src=${image} alt="monster Image"/>` : null}
               </div>
             </a>
           </div>
@@ -92,7 +96,7 @@ export function updateMonsterList(data: Array<any>): void {
     });
   }
 
-  var exclude_from_list = new Set<string>();
+
 
 export function createFilters(data: Array<any>): void {
     var filters = document.querySelector(".filters__container");
@@ -119,9 +123,9 @@ export function createFilters(data: Array<any>): void {
 
       // Optional: add event listener
       checkbox.addEventListener("change", () => {
-        console.log(
-          `Checkbox for "${label.textContent}" is now: ${checkbox.checked ? "checked" : "unchecked"}`
-        );
+        // console.log(
+        //   `Checkbox for "${label.textContent}" is now: ${checkbox.checked ? "checked" : "unchecked"}`
+        // );
         if (!checkbox.checked) {
           exclude_from_list.add(key);
         } else {
@@ -130,7 +134,7 @@ export function createFilters(data: Array<any>): void {
         console.log(exclude_from_list);
         var filteredData =  excludeKeysFromJsonArray(data, exclude_from_list);
         console.log(filteredData);
-        updateMonsterList(filteredData);
+        updateMonsterList(filteredData, exclude_from_list);
         updateJsonDisplay(filteredData);
       });
     }
