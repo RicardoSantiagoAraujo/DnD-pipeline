@@ -67,3 +67,16 @@ function backToTop() {
   document.body.scrollTop = 0;
   document.documentElement.scrollTop = 0;
 }
+
+
+
+//////////////////////////////////////////////////////////////////////////////
+// Randomomizer form handling
+
+const form = document.getElementById("randomizerForm");
+
+form.addEventListener("submit", function(event) {
+  event.preventDefault(); // prevent page reload
+  const value = (document.getElementById("monster_count") as HTMLInputElement).value;
+  console.log("Submitted number:", Number(value));
+});
