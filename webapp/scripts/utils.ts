@@ -80,14 +80,14 @@ export function updateMonsterList(data: Array<any>, exclusion_list: Set<string>)
       monster_element.innerHTML = `
           <div class="monster_container">
             <a href="https://example.com" target="_blank">
-              ${ !exclusion_list.has("name") ? `<h1>${monster.name}</h1>` : null}
+              <h1>${ !exclusion_list.has("name") ? `${monster.name}` : "<span style='opacity:0'>EMPTY</span>"}</h1>
               <div class="monster__content">
                 <table class="monster__content__autofilled">
                   <tbody>
                     ${field_rows}
                   </tbody>
                 </table>
-                ${ !exclusion_list.has("img_main") ? `<img src=${image} alt="monster Image"/>` : null}
+                ${ !exclusion_list.has("img_main") ? `<img src=${image} alt="monster Image"/>` : ""}
               </div>
             </a>
           </div>

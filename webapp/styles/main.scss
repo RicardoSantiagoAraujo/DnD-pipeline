@@ -104,6 +104,7 @@ main {
 
     #json__container {
         display: none;
+
         #jsonData {
             $json-padding: 20px;
             background-color: rgba(255, 255, 255, 0.667);
@@ -196,7 +197,8 @@ li.monster-list__item {
         gap: 10px;
 
         img {
-            padding: 10px 20px
+            padding: 10px 20px;
+            width: 150px;
         }
 
         ;
@@ -255,31 +257,38 @@ li.monster-list__item {
 
 
     opacity: 0;
-    tr{opacity: 0;}
+
+    tr {
+        opacity: 1;
+    }
+
     animation: addMonster 0.5s forwards;
+
     @for $i from 1 through 20 {
         li.monster-list__item:nth-child(#{$i}) {
             opacity: 1;
             animation-delay: $i*0.1s;
+
             @for $j from 1 through 20 {
                 tr:nth-child(#{$j}) {
                     opacity: 1;
-                    animation-delay:  $i*0.1s + $j*0.1s;
+                    animation-delay: $i*0.1s + $j*0.1s;
                 }
-              }
+            }
         }
-      }
-    
+    }
+
     @keyframes addMonster {
         0% {
             opacity: 0;
             transform: translateX(20px);
         }
+
         100% {
             opacity: 1;
             transform: translateX(0px);
         }
-        
+
     }
 }
 
