@@ -6,17 +6,21 @@
   display: grid;
   grid-template-columns: repeat(6, 1fr); // 4 columns
   gap: 0px;
-  width: d.$width-monster-list__item;
+  $filter-container-padding: 10px;
+  width: calc(d.$width-monster-list__item - $filter-container-padding * 2);
+  padding: $filter-container-padding;
   margin: auto;
-  padding: 10px;
   border-radius: 10px;
-
+  visibility: hidden;
 }
+
+
 
 
 label {
   // display: inline-block;
   position: relative;
+  // padding: 13px;
   padding-left: 30px;
   margin: 10px;
   cursor: pointer;
@@ -25,7 +29,7 @@ label {
   text-transform: capitalize;
   display: flex;
   align-items: center;
-  justify-content:flex-start;
+  justify-content: flex-start;
 
   input[type="checkbox"] {
     position: absolute;

@@ -5,6 +5,7 @@
 @use 'variables/fonts' as f;
 @use 'components/toggle_button';
 @use 'components/back_to_top';
+@use 'components/randomizer';
 @use 'components/field_filters';
 
 html {
@@ -28,6 +29,12 @@ body {
 // Header
 header {
     height: d.$header-height;
+    transition: height 2s ease-in-out;
+
+    &.expanded-header {
+        height: d.$header-height-expanded;
+    }
+
     z-index: 1;
     width: 100vw;
     padding: 20px 0px 10px;
@@ -35,8 +42,14 @@ header {
     top: 0px;
     background-color: c.$primary-color;
     opacity: 1;
-    background-image: linear-gradient(135deg, c.$primary-color-dark 25%, transparent 25%), linear-gradient(225deg, c.$primary-color-dark 25%, transparent 25%), linear-gradient(45deg, c.$primary-color-dark 25%, transparent 25%), linear-gradient(315deg, c.$primary-color-dark 25%, c.$primary-color 25%);
-    background-position: 5px 0, 5px 0, 0 0, 0 0;
+    background-image: linear-gradient(135deg, c.$primary-color-dark 25%, transparent 25%),
+    linear-gradient(225deg, c.$primary-color-dark 25%, transparent 25%),
+    linear-gradient(45deg, c.$primary-color-dark 25%, transparent 25%),
+    linear-gradient(315deg, c.$primary-color-dark 25%, c.$primary-color 25%);
+    background-position: 5px 0,
+    5px 0,
+    0 0,
+    0 0;
     background-size: 10px 10px;
     background-repeat: repeat;
     color: white;
@@ -53,7 +66,7 @@ header {
         height: 100%;
         filter: blur(0px)drop-shadow(0 0 1px rgb(0, 0, 0))drop-shadow(0 0 10px rgba(0, 0, 255, 0.568));
         transition: 2s;
-        // animation: glowBg 3s alternate infinite;
+        animation: glowBg 3s alternate infinite;
     }
 }
 
@@ -83,16 +96,16 @@ header {
 @keyframes glowBg {
     0% {
         // background: radial-gradient(#e66465, #9198e5,#9198e500, #9198e500);
-        filter: blur(0px)hue-rotate(90deg)brightness(2);
+        filter: blur(0px)hue-rotate(9deg)brightness(1.2);
     }
 
     50% {
-        filter: blur(1px)hue-rotate(180deg);
+        filter: blur(0px)hue-rotate(18deg);
     }
 
     100% {
         // background: radial-gradient(#9198e5, #e66465,#9198e500, #9198e500);
-        filter: blur(0px)hue-rotate(-90deg)brightness(0.1);
+        filter: blur(0px)hue-rotate(-9deg)brightness(0.91);
     }
 }
 
@@ -100,7 +113,14 @@ header {
 main {
     padding-top: d.$header-height*1.5;
     padding-bottom: d.$header-height*1;
-    min-height: 100vh;
+    min-height: calc(100vh - 2.5 * d.$header-height - d.$footer-height);
+    transition: padding-top 2s ease-in-out;
+
+    &.expanded-header {
+        padding-top: d.$header-height-expanded*1.5;
+        padding-bottom: d.$header-height-expanded*1;
+        min-height: calc(100vh - 2.5 * d.$header-height-expanded - d.$footer-height);
+    }
 
     #json__container {
         display: none;
@@ -137,9 +157,23 @@ main {
                 height: d.$item-header-height;
                 z-index: -1;
                 background-color: orange;
+                opacity: 0;
+                animation: numberMarkerBg 1s ease-in-out forwards;
+                animation-delay: 3s;
                 /* marker background */
                 border-radius: 0% 0 0 5000px;
                 /* makes it a circle */
+
+                @keyframes numberMarkerBg {
+                    0% {
+                        opacity: 0;
+                    }
+
+                    100% {
+                        opacity: 1;
+
+                    }
+                }
             }
 
             padding: 0px;
@@ -257,31 +291,54 @@ li.monster-list__item {
 
 
     opacity: 0;
+    animation: addMonster 4s ease-in-out forwards;
 
     tr {
-        opacity: 1;
+        opacity: 0;
+        animation: addMonsterRow 2s ease-in-out forwards;
     }
 
-    animation: addMonster 0.5s forwards;
-
-    @for $i from 1 through 20 {
-        li.monster-list__item:nth-child(#{$i}) {
-            opacity: 1;
-            animation-delay: $i*0.1s;
-
-            @for $j from 1 through 20 {
-                tr:nth-child(#{$j}) {
-                    opacity: 1;
-                    animation-delay: $i*0.1s + $j*0.1s;
-                }
-            }
+    @for $i from 1 through 10 {
+        &:nth-child(#{$i}) {
+            animation-delay: $i*0.2s;
         }
     }
 
+
+    @for $j from 1 through 30 {
+        tr:nth-child(#{$j}) {
+            animation-delay: 1s + $j*0.1s;
+        }
+    }
+
+
     @keyframes addMonster {
         0% {
+            overflow: hidden;
             opacity: 0;
-            transform: translateX(20px);
+            transform: translateX(0px);
+            max-height: d.$item-header-height;
+        }
+
+        30% {
+            overflow: hidden;
+            opacity: 1;
+            transform: translateX(0px);
+            max-height: d.$item-header-height;
+        }
+
+        100% {
+            opacity: 1;
+            transform: translateX(0px);
+            max-height: 999px;
+        }
+
+    }
+
+    @keyframes addMonsterRow {
+        0% {
+            opacity: 0;
+            transform: translateX(10px);
         }
 
         100% {
@@ -302,12 +359,23 @@ footer {
     justify-content: space-around;
     align-items: center;
     flex-direction: row;
-    padding: 10px 3px;
+    // padding: 10px 3px;
     color: black;
+    height: d.$footer-height;
 
     a {
         text-decoration: none;
         color: black;
         font-weight: bold;
     }
+}
+
+
+.randomizer_and_switch__container {
+    width: d.$width-monster-list__item;
+    margin: 30px auto;
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    gap: 50px;
 }

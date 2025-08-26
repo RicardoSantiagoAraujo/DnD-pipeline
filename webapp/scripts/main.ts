@@ -1,11 +1,7 @@
 import { fetchAndApplyData } from "./utils.js";
 const json = "../output/monsters.json";
 
-
-
-fetchAndApplyData(json);
-
-
+// fetchAndApplyData(json, 3);
 
 //////////////////////////////////////////////////////////////////////////////
 // json/list switch
@@ -68,15 +64,19 @@ function backToTop() {
   document.documentElement.scrollTop = 0;
 }
 
-
-
 //////////////////////////////////////////////////////////////////////////////
 // Randomomizer form handling
 
 const form = document.getElementById("randomizerForm");
 
-form.addEventListener("submit", function(event) {
+form.addEventListener("submit", function (event) {
   event.preventDefault(); // prevent page reload
-  const value = (document.getElementById("monster_count") as HTMLInputElement).value;
-  console.log("Submitted number:", Number(value));
+  const value = (document.getElementById("monster_count") as HTMLInputElement)
+    .value;
+  document.querySelectorAll<HTMLElement>(".expanded-header").forEach(element => {
+    element.classList.remove("expanded-header")
+  });
+
+  // console.log("Submitted number:", Number(value));
+  fetchAndApplyData(json, Number(value));
 });
