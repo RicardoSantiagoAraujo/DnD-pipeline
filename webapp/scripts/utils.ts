@@ -1,5 +1,7 @@
+// import { marked } from "https://cdn.jsdelivr.net/npm/marked/lib/marked.esm.js";
+import { marked } from "../node_modules/marked/lib/marked.esm.js";
 
-function fetchAndApplyData(json: string): any {
+export function fetchAndApplyData(json: string): any {
     fetch(json)
       .then((response) => response.json())
       .then((data) => {
@@ -11,25 +13,25 @@ function fetchAndApplyData(json: string): any {
         console.error("Error loading JSON:", error);
       });
   }
-  
-  
-  
-  function updateJsonDisplay(data: Array<any>): void {
+
+
+
+export function updateJsonDisplay(data: Array<any>): void {
     document.getElementById("jsonData")!.textContent = JSON.stringify(
       data,
       null,
       2
     );
   }
-  
-  function updateMonsterList(data: Array<any>): void {
+
+export function updateMonsterList(data: Array<any>): void {
     /**
      * Creates the monster elements in the doc
      */
     let list = document.getElementById("monster-list");
     // Empty the list first to reset contents
     list.innerHTML = "";
-  
+
     data.forEach((monster) => {
       let monster_element = document.createElement("li");
       monster_element.classList.add("monster-list__item");
@@ -54,7 +56,7 @@ function fetchAndApplyData(json: string): any {
                     `<span class=li__key>${key}</span>: <span class=li__val>${value}</span>`
                 )
                 .join(", ");
-  
+
               subfield_list += `<li>${keyValueString}`;
             }
             value = `<ul class="subfield-list">${subfield_list}</ul>`;
@@ -66,11 +68,11 @@ function fetchAndApplyData(json: string): any {
           field_rows += `<tr data-field=${field_key}><td class="td__key">${field_key}</td> <td class="td__val">${value}</td></tr>`;
         }
       }
-  
+
       let image = monster.img_main
         ? monster.img_main
         : "./assets/images/dnd_logo2_inverted.png";
-  
+
       monster_element.innerHTML = `
           <div class="monster_container">
             <a href="https://example.com" target="_blank">
@@ -89,14 +91,14 @@ function fetchAndApplyData(json: string): any {
       list.appendChild(monster_element);
     });
   }
-  
+
   var exclude_from_list = new Set<string>();
-  
-  function createFilters(data: Array<any>): void {
+
+export function createFilters(data: Array<any>): void {
     var filters = document.querySelector(".filters__container");
     for (const [key, value] of Object.entries(data[0])) {
       console.log(`${key}: ${value}`);
-  
+
       // Create the checkbox input element
       const checkbox = document.createElement("input");
       checkbox.type = "checkbox";
@@ -104,17 +106,17 @@ function fetchAndApplyData(json: string): any {
       checkbox.checked = true; // default state
       const checkmark = document.createElement("span");
       checkmark.classList.add("checkmark");
-  
+
       // Create a label for the checkbox
       const label = document.createElement("label");
       label.htmlFor = checkbox.id;
       label.textContent = key.replace(/_/g, " ");
-  
+
       // Append to the DOM (e.g., to the body)
       label.appendChild(checkbox);
       label.appendChild(checkmark);
       filters.appendChild(label);
-  
+
       // Optional: add event listener
       checkbox.addEventListener("change", () => {
         console.log(
@@ -124,7 +126,7 @@ function fetchAndApplyData(json: string): any {
           exclude_from_list.add(key);
         } else {
           exclude_from_list.delete(key);
-        } 
+        }
         console.log(exclude_from_list);
         var filteredData =  excludeKeysFromJsonArray(data, exclude_from_list);
         console.log(filteredData);
@@ -133,10 +135,10 @@ function fetchAndApplyData(json: string): any {
       });
     }
   }
-  
-  
-  
-  function excludeKeysFromJsonArray<T extends Record<string, any>>(
+
+
+
+export function excludeKeysFromJsonArray<T extends Record<string, any>>(
     arr: T[],
     keysToExclude: Set<string>
   ): Partial<T>[] {
@@ -150,4 +152,3 @@ function fetchAndApplyData(json: string): any {
       return result;
     });
   }
-  

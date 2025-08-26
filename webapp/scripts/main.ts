@@ -1,5 +1,3 @@
-// import { marked } from "https://cdn.jsdelivr.net/npm/marked/lib/marked.esm.js";
-import { marked } from "../node_modules/marked/lib/marked.esm.js";
 import { fetchAndApplyData } from "./utils.js";
 const json = "../output/monsters.json";
 
