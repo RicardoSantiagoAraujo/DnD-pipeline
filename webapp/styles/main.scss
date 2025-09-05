@@ -379,3 +379,13 @@ footer {
     align-items: center;
     gap: 50px;
 }
+
+.documentation{
+    position: absolute;
+    top: 20px;
+    right: 0px;
+    background-color: c.$secondary-color;
+    text-align: white;
+    padding: 5px 10px;
+    border-radius: 0px 0px 0px 10px; 
+}
