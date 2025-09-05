@@ -381,11 +381,13 @@ footer {
 }
 
 .documentation{
-    position: absolute;
+    position: fixed;
     top: 20px;
     right: 0px;
+    z-index: 10;
+    text-decoration: none;
     background-color: c.$secondary-color;
-    text-align: white;
+    color: white;
     padding: 5px 10px;
     border-radius: 0px 0px 0px 10px; 
 }
