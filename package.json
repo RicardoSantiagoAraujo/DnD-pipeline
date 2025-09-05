@@ -4,10 +4,12 @@
     "typescript": "^5.9.2"
   },
   "scripts": {
+    "build:pip": "pip install -r requirements.txt",
     "build:packages": "npm install --prefix ./webapp",
     "build:ts": "tsc --project ./webapp",
     "build:scss": "sass --no-source-map --update .:.",
-    "build": "npm run build:packages && npm run build:ts && npm run build:scss"
+    "build:docs": "sphinx-build -b html docs/source  docs/_build/html",
+    "build": "npm run build:pip && npm run build:packages && npm run build:ts && npm run build:scss && npm run build:docs"
   },
   "dependencies": {
     "marked": "^16.1.2"
