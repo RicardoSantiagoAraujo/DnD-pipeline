@@ -32,6 +32,15 @@ if __name__ == "__main__":
         help=" Provide number of monsters if you want a random selection to be fetched",
         default=None,
     )
+    parser.add_argument(
+        "-i",
+        "--images",
+        action='store_const',
+        const=True,
+        default=False,
+        help=" Add flag if you want all monsters to have an image (if available in the API). Only works with --random.",
+    )
+
     args = parser.parse_args()
 
     # 1 ==== Handle user CLI arguments
@@ -66,8 +75,8 @@ if __name__ == "__main__":
     fields_to_keep = Monster.get_attribute_dict()
 
     # 3 ==== Run prefect pipeline
-    start_time = time.time()  # record start
-    monster_pipeline(target_monsters, n_monsters, fields_to_keep)
+    start_time = time.time()  # record
+    monster_pipeline(target_monsters, n_monsters, fields_to_keep, args.images)
 
     # Print duration
     print_elapsed_time(start_time)

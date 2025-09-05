@@ -41,6 +41,40 @@ def get_random_monsters(n_monsters: int) -> dict:
     return dict_monsters
 
 
+
+@task
+def get_random_monsters_with_image(n_monsters: int) -> dict:
+    """task to get a requested number of monsters at random, with all having an image
+
+    Args:
+        n_monsters (int): the number of monsters to be obtained
+
+    Returns:
+        dict: dictionary of monsters with respective data
+    """
+    dict_monsters = {}
+    total_monsters = fetch_monster_length()
+    if n_monsters > total_monsters:
+        print(
+            f"There are not enough monsters in the DB ! Maximum number avalable: {total_monsters}"
+        )
+        quit()
+    available_numbers = list(range(1, total_monsters + 1))
+    random.shuffle(available_numbers)
+    i = 0
+    attempts = 0
+    while i < n_monsters:
+        attempts += 1
+        print(f"({attempts})looking for monster {i+1}/{n_monsters} with image ...")
+        random_number = available_numbers.pop()
+        monster = fetch_monster_by_nb(random_number)
+        if monster["img_main"] is not None and monster["img_main"] != "http://api.open5e.com/":
+            print(f"found monster {monster['name']} with image !")
+            i += 1
+            dict_monsters[monster["slug"]] = monster
+    return dict_monsters
+
+
 @task
 def get_target_monsters(monster_names: list) -> dict:
     """task to get monsters from a passed list of names

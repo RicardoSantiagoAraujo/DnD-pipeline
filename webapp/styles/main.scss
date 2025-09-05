@@ -380,14 +380,26 @@ footer {
     gap: 50px;
 }
 
-.documentation{
+.documentation {
     position: fixed;
-    top: 20px;
+    top: 0px;
     right: 0px;
     z-index: 10;
-    text-decoration: none;
+    letter-spacing: 3px;
+
+    a {
+        text-decoration: none;
+        color: white;
+        font-weight: bold;
+    }
+
+    ;
     background-color: c.$secondary-color;
-    color: white;
-    padding: 5px 10px;
-    border-radius: 0px 0px 0px 10px; 
+    padding: 7px 20px;
+    border-radius: 0px 0px 0px 10px;
+    transition: 0.3s ease-in-out;
+
+    &:hover {
+        background-color: color.scale(c.$secondary-color, $lightness: -20%);
+    }
 }

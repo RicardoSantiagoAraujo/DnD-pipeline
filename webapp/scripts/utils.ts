@@ -78,6 +78,7 @@ export function updateMonsterList(
       }
     }
 
+    console.log(monster);
     let image = monster.img_main
       ? monster.img_main
       : "./assets/images/dnd_logo2_inverted.png";

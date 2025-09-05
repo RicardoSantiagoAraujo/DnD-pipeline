@@ -13,6 +13,7 @@ def monster_pipeline(
     monster_list: List[str] = [],
     n_monsters: Union[int, None] = None,
     fields_to_keep: dict = {},
+    only_monsters_with_images: bool = False,
 ) -> None:
     """Main pipeline/flow function to request qnd output desired data from DnD API
 
@@ -21,7 +22,10 @@ def monster_pipeline(
     """
     if len(monster_list) == 0:
         print(f"Getting {n_monsters} monsters at random ...")
-        monsters = my_tasks.get_random_monsters(n_monsters)
+        if not only_monsters_with_images:
+            monsters = my_tasks.get_random_monsters(n_monsters)
+        else:
+            monsters = my_tasks.get_random_monsters_with_image(n_monsters)
     else:
         print(f"Getting selected list of {len(monster_list)} monsters ...")
         monsters = my_tasks.get_target_monsters(monster_list)
@@ -39,4 +43,7 @@ def monster_pipeline(
     monsters = list(monsters.values())
 
     # save as json file
-    my_tasks.save_to_json(monsters, os.path.join(output_folder, "monsters.json"))
+    if not only_monsters_with_images:
+        my_tasks.save_to_json(monsters, os.path.join(output_folder, "monsters.json"))
+    else:
+        my_tasks.save_to_json(monsters, os.path.join(output_folder, "monsters_with_imgs.json"))
