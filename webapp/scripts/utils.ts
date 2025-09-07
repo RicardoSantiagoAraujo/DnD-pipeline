@@ -18,12 +18,10 @@ export function fetchAndApplyData(json: string, howManyMonsters: number): any {
     });
 }
 
-
 function getRandomItems<T>(array: T[], count: number): T[] {
   const shuffled = [...array].sort(() => Math.random() - 0.5);
   return shuffled.slice(0, count);
 }
-
 
 export function updateJsonDisplay(data: Array<any>): void {
   document.getElementById("jsonData")!.textContent = JSON.stringify(
@@ -79,13 +77,15 @@ export function updateMonsterList(
     }
 
     console.log(monster);
-    let image = monster.img_main
+    let image = monster.img_main && monster.img_main != "http://api.open5e.com/"
       ? monster.img_main
-      : "./assets/images/dnd_logo2_inverted.png";
+      : monster.type
+      ? `./assets/images/monster_types/${monster.type.toLowerCase()}.jpg`
+      : `./assets/images/dnd_logo2_inverted.png`;
 
     monster_element.innerHTML = `
           <div class="monster_container">
-            <a href="https://example.com" target="_blank">
+            <a href=https://api.open5e.com/monsters/${monster.name.toLowerCase().replaceAll( " ", "-")} target="_blank">
               <h1>${
                 !exclusion_list.has("name")
                   ? `${monster.name}`

@@ -1,6 +1,6 @@
 import { fetchAndApplyData } from "./utils.js";
-// const json = "../output/monsters.json"; // take all monsters even if some don't have images
-const json = "../output/monsters_with_imgs.json"; // to ensure all monsters have images
+const json = "../output/monsters.json"; // take all monsters even if some don't have images
+// const json = "../output/monsters_with_imgs.json"; // to ensure all monsters have images
 
 // fetchAndApplyData(json, 3);
 

@@ -21,6 +21,7 @@ class Monster(BaseModel):
 
     # model_config = ConfigDict(extra="forbid")  # raise an error on extra fields in dict
     name: str
+    slug: str
     hit_points: int
     armor_class: int
     desc: str
