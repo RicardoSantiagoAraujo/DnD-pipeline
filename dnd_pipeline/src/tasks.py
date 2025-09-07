@@ -2,6 +2,7 @@ from prefect import task
 import os
 import json
 import random
+import time
 from typing import Union, List
 from dnd_pipeline.src.utils import (
     fetch_monster_by_index,
@@ -43,35 +44,32 @@ def get_random_monsters(n_monsters: int) -> dict:
 
 
 @task
-def get_random_monsters_with_image(n_monsters: int) -> dict:
-    """task to get a requested number of monsters at random, with all having an image
-
-    Args:
-        n_monsters (int): the number of monsters to be obtained
+def get_monsters_with_image() -> dict:
+    """task to get a requested number of monsters, all having an image
 
     Returns:
         dict: dictionary of monsters with respective data
     """
     dict_monsters = {}
     total_monsters = fetch_monster_length()
-    if n_monsters > total_monsters:
-        print(
-            f"There are not enough monsters in the DB ! Maximum number avalable: {total_monsters}"
-        )
-        quit()
     available_numbers = list(range(1, total_monsters + 1))
-    random.shuffle(available_numbers)
-    i = 0
-    attempts = 0
-    while i < n_monsters:
-        attempts += 1
-        print(f"({attempts})looking for monster {i+1}/{n_monsters} with image ...")
-        random_number = available_numbers.pop()
-        monster = fetch_monster_by_nb(random_number)
+    i = 2000
+    n_monsters_with_image = 0
+    list_names_monsters_with_image = []
+    while i < total_monsters:
+        time.sleep(0.1)
+        i += 1
+        print(f"({i}/{total_monsters})looking for monster with image, found so far {n_monsters_with_image} ...")
+        print(f"Monster names with image so far: {list_names_monsters_with_image}")
+        monster = fetch_monster_by_nb(i)
         if monster["img_main"] is not None and monster["img_main"] != "http://api.open5e.com/":
             print(f"found monster {monster['name']} with image !")
-            i += 1
+            list_names_monsters_with_image.append(monster["name"])
             dict_monsters[monster["slug"]] = monster
+            n_monsters_with_image += 1
+        if len(available_numbers) == 0:
+            print("ran out of monsters to try !")
+            break
     return dict_monsters
 
 

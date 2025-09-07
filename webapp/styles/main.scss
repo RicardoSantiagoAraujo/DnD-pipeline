@@ -231,8 +231,9 @@ li.monster-list__item {
         gap: 10px;
 
         img {
-            padding: 10px 20px;
+            margin: 10px 20px;
             width: 150px;
+            border: 5px solid c.$primary-color;
         }
 
         ;

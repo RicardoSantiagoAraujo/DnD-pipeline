@@ -40,7 +40,7 @@ def fetch_monster_by_nb(monster_nb: int) -> dict:
     Returns:
         dict: Dictionary with all of the monster's data
     """
-    url = urljoin(base_url, f"?limit=1&page={monster_nb}")
+    url = urljoin(base_url, f"?limit=1&ordering=slug&page={monster_nb}")
     response = requests.get(url)
     response.raise_for_status()
     return response.json()["results"][0]

@@ -38,7 +38,7 @@ if __name__ == "__main__":
         action='store_const',
         const=True,
         default=False,
-        help=" Add flag if you want all monsters to have an image (if available in the API). Only works with --random.",
+        help=" Add flag if you want to recover every single monster with an image.",
     )
 
     args = parser.parse_args()
@@ -46,15 +46,15 @@ if __name__ == "__main__":
     # 1 ==== Handle user CLI arguments
 
     # HANDLE EMPTY CLI ARGUMENTS
-    if args.monsters == [] and args.random is None:
+    if args.monsters == [] and args.random is None and not args.images:
         print(
             "\033[31m"
-            + "\n⚠️\tPlease provide --monsters OR --random argument. Exiting pipeline..."
+            + "\n⚠️\tPlease provide --monsters OR --random OR --images argument. Exiting pipeline..."
             + "\033[0m"
         )
         exit(1)
     # HANDLE INCOMPATIBLE CLI ARGUMENTS
-    elif len(args.monsters) > 0 and args.random is not None:
+    elif len(args.monsters) > 0 and (args.random is not None or args.images):
         print(
             "\033[31m"
             + "\n⚠️\tOnly one of --monsters OR --random is allowed at a time. Exiting pipeline..."
@@ -62,6 +62,13 @@ if __name__ == "__main__":
         )
         exit(1)
         target_monsters = args.monsters
+    elif args.images and (len(args.monsters) > 0 or args.random is not None):
+        print(
+            "\033[31m"
+            + "\n⚠️\t--images flag cannot be used with --monsters or --random argument. Exiting pipeline..."
+            + "\033[0m"
+        )
+        exit(1)
 
     # HANDLE CORRECT CLI ARGUMENTS
     target_monsters = []

@@ -21,11 +21,12 @@ def monster_pipeline(
         monster_list (List[str], optional): List of monsters to be requested. If empty, 5 monsters are selected at random. Defaults to [].
     """
     if len(monster_list) == 0:
-        print(f"Getting {n_monsters} monsters at random ...")
         if not only_monsters_with_images:
+            print(f"Getting {n_monsters} monsters at random ...")
             monsters = my_tasks.get_random_monsters(n_monsters)
         else:
-            monsters = my_tasks.get_random_monsters_with_image(n_monsters)
+            print(f"Getting  all monsters at with image ...")
+            monsters = my_tasks.get_monsters_with_image()
     else:
         print(f"Getting selected list of {len(monster_list)} monsters ...")
         monsters = my_tasks.get_target_monsters(monster_list)
