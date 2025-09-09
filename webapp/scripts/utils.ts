@@ -85,7 +85,7 @@ export function updateMonsterList(
 
     monster_element.innerHTML = `
           <div class="monster_container">
-            <a href=https://api.open5e.com/monsters/${monster.name.toLowerCase().replaceAll( " ", "-")} target="_blank">
+            <a href=https://api.open5e.com/monsters/${monster.name ? monster.name.toLowerCase().replaceAll( " ", "-") : ""} target="_blank">
               <h1>${
                 !exclusion_list.has("name")
                   ? `${monster.name}`
